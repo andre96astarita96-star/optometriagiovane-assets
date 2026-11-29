@@ -259,7 +259,9 @@ function scriviCompensi_(righe) {
       '=E' + row + '-F' + row];
   });
   if (out.length) {
-    sh.getRange(r + 1, 1, out.length, 7).setValues(out);
+    // Anno e Docente come valori; le formule con setFormulas (sintassi inglese, valida in ogni lingua del foglio)
+    sh.getRange(r + 1, 1, out.length, 2).setValues(out.map(function (x) { return [x[0], x[1]]; }));
+    sh.getRange(r + 1, 3, out.length, 5).setFormulas(out.map(function (x) { return x.slice(2); }));
     sh.getRange(r + 1, 4, out.length, 4).setNumberFormat('#,##0.00 €');
     sh.getRange(r + 1, 7, out.length, 1).setFontWeight('bold');
     // righe alterne per anno
