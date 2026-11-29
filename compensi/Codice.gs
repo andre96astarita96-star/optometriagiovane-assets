@@ -236,43 +236,65 @@ function aggiornaVendite() {
   }
 }
 
-/* ---------- Scheda Compensi ---------- */
+/* ---------- Scheda Compensi (valori calcolati dallo script, senza formule) ---------- */
 function scriviCompensi_(righe) {
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Compensi');
-  var coppie = {}, anni = {};
+
+  // Righe di vendita: se non passate, le rilegge dalla scheda Vendite
+  if (!righe) {
+    var vv = ss.getSheetByName('Vendite').getDataRange().getValues(), inizio = false;
+    righe = [];
+    for (var i = 0; i < vv.length; i++) {
+      if (vv[i][0] === 'Data') { inizio = true; continue; }
+      if (inizio && vv[i][1] !== '') righe.push(vv[i]);
+    }
+  }
+
+  // Pagamenti già fatti: Docente|Anno -> totale
+  var pagato = {}, pv = ss.getSheetByName('Pagamenti').getDataRange().getValues();
+  for (var p = 1; p < pv.length; p++) {
+    var doc = String(pv[p][1] || '').trim(), anno = Number(pv[p][2]), imp = Number(pv[p][3]) || 0;
+    if (doc && anno) pagato[doc + '|' + anno] = (pagato[doc + '|' + anno] || 0) + imp;
+  }
+
+  // Totali per Docente|Anno (solo docenti con percentuale > 0)
+  var tot = {};
   righe.forEach(function (x) {
-    if (x[6] > 0) { coppie[x[5] + '|' + x[1]] = [x[5], x[1]]; anni[x[1]] = true; }
+    if (Number(x[6]) > 0) {
+      var k = x[5] + '|' + Number(x[1]);
+      if (!tot[k]) tot[k] = { docente: x[5], anno: Number(x[1]), n: 0, venduto: 0, compenso: 0 };
+      tot[k].n++; tot[k].venduto += Number(x[4]) || 0; tot[k].compenso += Number(x[7]) || 0;
+    }
   });
-  var lista = Object.keys(coppie).map(function (k) { return coppie[k]; })
-    .sort(function (a, b) { return b[1] - a[1] || String(a[0]).localeCompare(String(b[0])); });
+  var lista = Object.keys(tot).map(function (k) { return tot[k]; })
+    .sort(function (a, b) { return b.anno - a.anno || String(a.docente).localeCompare(String(b.docente)); });
 
   var r = intestazione_(sh, ['Anno', 'Docente', 'Corsi venduti', 'Venduto (€)', 'Compenso maturato (€)', 'Già pagato (€)', 'Da pagare (€)'],
-    'Compensi per docente e per anno. Segna i pagamenti fatti nella scheda "Pagamenti" e "Da pagare" si aggiorna da solo.');
-  var out = lista.map(function (c, i) {
-    var row = r + 1 + i;
-    var cond = 'Vendite!$F:$F,$B' + row + ',Vendite!$B:$B,$A' + row;
-    return [c[1], c[0],
-      '=COUNTIFS(' + cond + ')',
-      '=SUMIFS(Vendite!$E:$E,' + cond + ')',
-      '=SUMIFS(Vendite!$H:$H,' + cond + ')',
-      '=SUMIFS(Pagamenti!$D:$D,Pagamenti!$B:$B,$B' + row + ',Pagamenti!$C:$C,$A' + row + ')',
-      '=E' + row + '-F' + row];
+    'Compensi per docente e per anno. Quando paghi un docente scrivilo nella scheda "Pagamenti": questa tabella si aggiorna da sola.');
+  var tondo = function (n) { return Math.round(n * 100) / 100; };
+  var out = lista.map(function (c) {
+    var gia = tondo(pagato[c.docente + '|' + c.anno] || 0);
+    return [c.anno, c.docente, c.n, tondo(c.venduto), tondo(c.compenso), gia, tondo(c.compenso - gia)];
   });
   if (out.length) {
-    // Anno e Docente come valori; le formule con setFormulas (sintassi inglese, valida in ogni lingua del foglio)
-    sh.getRange(r + 1, 1, out.length, 2).setValues(out.map(function (x) { return [x[0], x[1]]; }));
-    sh.getRange(r + 1, 3, out.length, 5).setFormulas(out.map(function (x) { return x.slice(2); }));
+    sh.getRange(r + 1, 1, out.length, 7).setValues(out);
     sh.getRange(r + 1, 4, out.length, 4).setNumberFormat('#,##0.00 €');
     sh.getRange(r + 1, 7, out.length, 1).setFontWeight('bold');
-    // righe alterne per anno
     var anno = null, col = false;
-    for (var i = 0; i < lista.length; i++) {
-      if (lista[i][1] !== anno) { anno = lista[i][1]; col = !col; }
-      sh.getRange(r + 1 + i, 1, 1, 7).setBackground(col ? AZZURRO : '#FFFFFF');
+    for (var i2 = 0; i2 < lista.length; i2++) {
+      if (lista[i2].anno !== anno) { anno = lista[i2].anno; col = !col; }
+      sh.getRange(r + 1 + i2, 1, 1, 7).setBackground(col ? AZZURRO : '#FFFFFF');
     }
   }
   sh.setColumnWidth(2, 190);
   sh.setColumnWidths(3, 5, 150);
+}
+
+// Quando modifichi la scheda Pagamenti, la scheda Compensi si ricalcola da sola
+function onEdit(e) {
+  try {
+    if (e && e.range && e.range.getSheet().getName() === 'Pagamenti') scriviCompensi_();
+  } catch (err) {}
 }
 
 /* ---------- 4. Aggiornamento automatico ---------- */
