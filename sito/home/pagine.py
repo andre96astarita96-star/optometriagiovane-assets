@@ -234,7 +234,7 @@ function load(reset){{if(reset){{page=1;grid.innerHTML=''}}var u=API+'&page='+pa
 fetch(u).then(function(r){{var tot=+r.headers.get('X-WP-Total')||0,pages=+r.headers.get('X-WP-TotalPages')||0;return r.json().then(function(j){{return [j,tot,pages]}})}}).then(function(x){{var j=x[0];
 if(first&&j.length){{first=false;var f=j[0],c=catOf(f);document.getElementById('og-feat').href=f.link;document.getElementById('og-feat-img').style.background=c.bg;document.getElementById('og-feat-img').innerHTML=c.svg;
 document.getElementById('og-feat-k').textContent='Ultimo articolo · '+c.n;document.getElementById('og-feat-t').textContent=txt(f.title.rendered);document.getElementById('og-feat-e').textContent=cut(txt(f.excerpt.rendered),200)}}
-j.forEach(function(p){{grid.appendChild(card(p))}});document.getElementById('og-bcount').textContent=x[1]+(x[1]===1?' articolo':' articoli');
+j.forEach(function(p,i){{if(!(page===1&&!cat&&!q&&i===0))grid.appendChild(card(p))}});document.getElementById('og-bcount').textContent=x[1]+(x[1]===1?' articolo':' articoli');
 document.getElementById('og-bvuoto').hidden=x[1]>0;document.getElementById('og-bmore').hidden=page>=x[2]}}).catch(function(){{document.getElementById('og-bvuoto').hidden=false}})}}
 [].forEach.call(document.querySelectorAll('.og-filtro'),function(b){{b.addEventListener('click',function(){{cat=b.getAttribute('data-cat');[].forEach.call(document.querySelectorAll('.og-filtro'),function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});load(true)}})}});
 document.getElementById('og-bmore').addEventListener('click',function(){{page++;load(false)}});
@@ -331,7 +331,10 @@ CSS = '''<style>
 .og .og-form-intro h2{font-size:32px}
 .og-form-intro p{color:#5B6573}
 .og-cf7-box{background:#fff;border:1px solid #E6EBF0;border-radius:28px;padding:40px}
-.og-cf7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.og-cf7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.og-cf7-grid p{margin:0!important}
+.og-acc .wpcf7-list-item{margin:0 8px 0 0!important}
+.og-acc label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:400!important}
 .og-cf7-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#0B0D12;font-family:Inter,sans-serif}
 .og-cf7-grid .og-span2{grid-column:span 2}
 .og-cf7-grid input[type=text],.og-cf7-grid input[type=email],.og-cf7-grid input[type=number],.og-cf7-grid select,.og-cf7-grid textarea{width:100%!important;font:inherit!important;font-size:16px!important;font-weight:400!important;padding:12px 14px!important;border-radius:12px!important;border:1.5px solid #C9D3DD!important;background:#fff!important;color:#0B0D12!important;height:auto!important;margin:4px 0 0!important;box-shadow:none!important}
