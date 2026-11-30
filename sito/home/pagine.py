@@ -6,7 +6,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 LOCAL = "--locale" in sys.argv
 U = "https://www.optometriagiovane.it/wp-content/uploads/2026/11/og-home-"
 S = "https://www.optometriagiovane.it"
-P = S + "/prodotto/"
+P = S + "/courses/"
 IMG_LOCAL = "/home/claude/optometriagiovane-assets/sito/home/img/"
 def img(n): return ("file://" + IMG_LOCAL + n) if LOCAL else (U + n)
 
@@ -69,8 +69,8 @@ CORSI = [
  ('Lenti progressive', 'prog', 'Lenti oftalmiche', 'Masterclass', 'Andrea Astarita', 234, 'lenti-progressive-corso-masterclass-con-attestato-finale-di-andrea-astarita/', []),
  ('Lampada a fessura', 'lampada', 'Strumenti', 'Base', 'Maria Giulia Muzzi', 59, 'lampada-a-fessura-corso-base/', []),
  ('Lampada a fessura', 'lampada', 'Strumenti', 'Masterclass', 'Marta Mosci', 89, 'masterclass-lampada-a-fessura/', []),
- ('Topografia corneale', 'topo', 'Strumenti', 'Base', 'Maria Giulia Muzzi', 69, 'topografia-corneale-corso-base/', []),
- ('Optometria & Lavoro', 'lavoro', 'Lavoro e vendita', 'Base', 'Andrea Astarita', 299, 'optometria-lavoro-con-attestato-finale-corso-base-consulenza-2-ore-inclusa-di-andrea-astarita/', []),
+ ('Topografia corneale', 'topo', 'Strumenti', 'Base', 'Maria Giulia Muzzi', 69, 'topografia-corneale/', []),
+ ('Optometria & Lavoro', 'lavoro', 'Lavoro e vendita', 'Base', 'Andrea Astarita', 299, 'corso-di-optometria-e-lavoro/', []),
  ('Opto Sales Master', 'sales', 'Lavoro e vendita', 'Masterclass', 'Marko Jablanovic', 219, 'vendita-professionale-corso-masterclass/', []),
 ]
 TEMI = ['Tutti', 'Esame visivo', 'Binoculare', BM, 'Contattologia', 'Lenti oftalmiche', 'Strumenti', 'Lavoro e vendita']

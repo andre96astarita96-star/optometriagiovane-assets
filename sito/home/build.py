@@ -25,7 +25,7 @@ ILL = {
 }
 LIV = {'Base': ('linear-gradient(135deg,#F4FBFF,#C4E9FA)', '#0C7FB8'), 'Masterclass': ('linear-gradient(135deg,#45BBEF,#0C7FB8)', '#FFFFFF'), 'Avanzato': ('linear-gradient(135deg,#22364A,#0B0D12)', '#7FD0F5')}
 NOMI = {}
-P = S + "/prodotto/"
+P = S + "/courses/"
 CORSI = [
  ('prog', 'Lenti progressive', 'Masterclass con attestato', 'Masterclass', '234', '78', P + 'lenti-progressive-corso-masterclass-con-attestato-finale-di-andrea-astarita/', 'astarita'),
  ('bino', 'Anomalie della visione binoculare', 'Diagnosi e gestione, caso per caso', 'Avanzato', '249', '83', P + 'avanzato-anomalie-della-visione-binoculare/', 'gianesin'),
@@ -72,7 +72,7 @@ def sec(html):
 
 nav = sec(f'''<header class="og-nav" id="og-nav"><div class="og-wrap">
 <a href="{S}/" aria-label="Optometria Giovane, home"><img src="{img('logo-black.png')}" alt="Optometria Giovane" width="195" height="40"></a>
-<nav aria-label="Menu principale"><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/negozio/?s=webinar&amp;post_type=product">Webinar</a><a href="{S}/aziende/">Per il centro ottico</a><a href="{S}/blog/">Blog</a><a href="{S}/chi-sono/">Chi sono</a></nav>
+<nav aria-label="Menu principale"><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/webinar/">Webinar</a><a href="{S}/aziende/">Per il centro ottico</a><a href="{S}/blog/">Blog</a><a href="{S}/chi-sono/">Chi sono</a></nav>
 <div class="og-cta"><a class="og-login" href="{S}/bacheca/">Accedi</a><a class="og-btn og-btn-blue" href="{S}/corsi-di-optometria/">Scopri i corsi</a>
 <button class="og-burger" type="button" aria-label="Apri il menu" aria-expanded="false" onclick="var n=document.getElementById('og-nav');n.classList.toggle('og-open');this.setAttribute('aria-expanded',n.classList.contains('og-open'))"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0D12" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>''')
@@ -88,7 +88,7 @@ hero = sec(f'''<div class="og-wrap"><section class="og-hero">
 <p>Come prescrivere al meglio l’addizione da vicino nel presbite: la procedura di test consigliata, gli errori più comuni e le strategie per risolverli.</p>
 <div class="og-chips"><span>Registrato</span><span>Guardalo quando vuoi</span><span>Accesso a vita</span></div>
 <a class="og-btn og-btn-blue" href="{P}laddizione-perfetta-webinar/">Guardalo ora · 39 €</a>
-<a class="og-link-light" href="{S}/negozio/?s=webinar&amp;post_type=product">Tutti i webinar →</a></div>
+<a class="og-link-light" href="{S}/webinar/">Tutti i webinar →</a></div>
 </section>
 <section class="og-trust" aria-label="Perché scegliere Optometria Giovane">''' + ''.join(f'<div><span class="og-check">{CHK}</span><span><strong>{t}</strong><small>{s}</small></span></div>' for t, s in [('Accesso a vita', 'Rivedi le lezioni quando vuoi'), ('Attestato finale', 'Base, Masterclass e Premium'), ('3 rate senza interessi', 'Con Klarna o PayPal'), ('Paghi come preferisci', 'Carta, PayPal o bonifico')]) + '</section></div>')
 
@@ -140,7 +140,7 @@ faq = sec('<div class="og-wrap og-sec"><section class="og-faq"><h2 class="og-h2"
 
 footer = sec(f'''<footer class="og-foot"><div class="og-wrap og-foot-grid">
 <div class="og-foot-col" style="gap:16px"><img src="{img('logo-white.png')}" alt="Optometria Giovane" width="195" height="40"><p style="line-height:1.6">L'optometria che ti serve davvero in centro ottico. Formazione online per ottici e optometristi dal 2019.</p></div>
-<div class="og-foot-col"><strong>FORMAZIONE</strong><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/negozio/?s=webinar&amp;post_type=product">Webinar</a><a href="{S}/blog/">Blog</a></div>
+<div class="og-foot-col"><strong>FORMAZIONE</strong><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/webinar/">Webinar</a><a href="{S}/blog/">Blog</a></div>
 <div class="og-foot-col"><strong>PER I PROFESSIONISTI</strong><a href="{S}/aziende/">Formazione per il centro ottico</a><a href="{S}/chi-sono/">Chi sono</a><a href="{S}/contatti/">Contatti</a></div>
 <div class="og-foot-col"><strong>NEWSLETTER GRATUITA</strong><p style="line-height:1.5">Il caso del lunedì e le news del giovedì nella tua email.</p><a class="og-btn og-btn-blue" href="{S}/newsletter/">Iscriviti gratis</a>
 <a href="https://www.instagram.com/optometria_giovane/">Instagram @optometria_giovane</a><a href="https://www.linkedin.com/company/79716202/">LinkedIn Optometria Giovane</a><a href="mailto:optometria.giovane@gmail.com">optometria.giovane@gmail.com</a></div>
