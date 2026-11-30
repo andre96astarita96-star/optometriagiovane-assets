@@ -158,4 +158,13 @@ body{background:#F5F8FB}
  .og-foot-grid{grid-template-columns:1fr}
  .og-about-txt{padding:28px 22px}
 }
+/* protezione dagli stili del tema/Elementor sulle immagini */
+.og img{max-width:none!important;border-radius:0}
+.og .og-nav img,.og .og-foot img{height:40px!important;width:auto!important}
+.og .og-hero-img{height:380px!important;width:auto!important}
+.og .og-gift img{width:120px!important;height:auto!important;border-radius:6px}
+.og .og-teacher img{width:100%!important;height:230px!important}
+.og .og-about-img img{height:320px!important;width:auto!important}
+@media (max-width:1024px){.og .og-hero-img{height:300px!important}}
+@media (max-width:767px){.og .og-nav img{height:30px!important}.og .og-hero-img{height:250px!important}}
 </style>
