@@ -23,18 +23,19 @@ ILL = {
  'orto': ('Luna e lente a contatto notturna', '<path d="M40 12a22 22 0 1 0 22 30 18 18 0 0 1-22-30z"/><path d="M62 64c3-18 13-26 24-26s21 8 24 26"/><ellipse cx="86" cy="64" rx="24" ry="5"/><path d="M84 14v6M81 17h6M104 26v5M101.5 28.5h5" stroke-width="2"/>'),
  'lampada': ('Fascio della lampada a fessura sull’occhio', '<rect x="6" y="30" width="22" height="20" rx="4"/><path d="M28 36 70 38M28 44l42-2"/><path d="M64 40c7-12 15-17 24-17s17 5 24 17c-7 12-15 17-24 17s-17-5-24-17z"/><circle cx="88" cy="40" r="8"/><path d="M85 30v20" stroke-width="3.4"/>'),
 }
-COLORI = [('#E3F4FC', '#0C7FB8'), ('#1FA2E0', '#FFFFFF'), ('#0B0D12', '#7FD0F5')]
+LIV = {'Base': ('linear-gradient(135deg,#F4FBFF,#C4E9FA)', '#0C7FB8'), 'Masterclass': ('linear-gradient(135deg,#45BBEF,#0C7FB8)', '#FFFFFF'), 'Avanzato': ('linear-gradient(135deg,#22364A,#0B0D12)', '#7FD0F5')}
+NOMI = {}
 P = S + "/prodotto/"
 CORSI = [
- ('prog', 'Lenti progressive', 'Masterclass con attestato', 'Masterclass', '234', '78', P + 'lenti-progressive-corso-masterclass-con-attestato-finale-di-andrea-astarita/'),
- ('bino', 'Anomalie della visione binoculare', 'Diagnosi e gestione, caso per caso', 'Avanzato', '249', '83', P + 'avanzato-anomalie-della-visione-binoculare/'),
- ('lac', 'Lenti a contatto morbide', 'Applicazione passo per passo', 'Base', '229', '76,34', P + 'lenti-a-contatto-morbide-corso-base/'),
- ('vt', 'Visual Training Optometrico', 'Il visual training nel tuo centro ottico', 'Avanzato', '1.497', '499', P + 'visual-training-optometrico-corso-premium-con-attestato-finale-dott-nicola-rizzieri/'),
- ('astig', 'La prescrizione dell’astigmatismo', 'Il cilindro senza fastidi di adattamento', 'Base', '159', '53', P + 'la-prescrizione-dellastigmatismo-corso-masterclass-con-attestato-finale/'),
- ('lac', 'Lenti a contatto RGP', 'Le basi della contattologia rigida', 'Base', '349', '116,34', P + 'lenti-a-contatto-rgp-corso-base/'),
- ('orto', 'Ortocheratologia', 'Le lenti a contatto notturne', 'Avanzato', '647', '215,67', P + 'ortocheratologia-corso-premium-con-attestato-finale-dott-charles-di-benedetto/'),
- ('lampada', 'Lampada a fessura', 'Masterclass sul segmento anteriore', 'Masterclass', '89', '29,67', P + 'masterclass-lampada-a-fessura/'),
- ('lac', 'Lenti a contatto morbide multifocali', 'Masterclass con attestato', 'Masterclass', '297', '99', P + 'lenti-a-contatto-morbide-multifocali-corso-masterclass-con-attestato-finale-marco-di-somma-e-andrea-astarita/'),
+ ('prog', 'Lenti progressive', 'Masterclass con attestato', 'Masterclass', '234', '78', P + 'lenti-progressive-corso-masterclass-con-attestato-finale-di-andrea-astarita/', 'astarita'),
+ ('bino', 'Anomalie della visione binoculare', 'Diagnosi e gestione, caso per caso', 'Avanzato', '249', '83', P + 'avanzato-anomalie-della-visione-binoculare/', 'gianesin'),
+ ('lac', 'Lenti a contatto morbide', 'Applicazione passo per passo', 'Base', '229', '76,34', P + 'lenti-a-contatto-morbide-corso-base/', 'quarta'),
+ ('vt', 'Visual Training Optometrico', 'Il visual training nel tuo centro ottico', 'Avanzato', '1.497', '499', P + 'visual-training-optometrico-corso-premium-con-attestato-finale-dott-nicola-rizzieri/', 'rizzieri'),
+ ('astig', 'La prescrizione dell’astigmatismo', 'Il cilindro senza fastidi di adattamento', 'Base', '159', '53', P + 'la-prescrizione-dellastigmatismo-corso-masterclass-con-attestato-finale/', 'astarita'),
+ ('lac', 'Lenti a contatto RGP', 'Le basi della contattologia rigida', 'Base', '349', '116,34', P + 'lenti-a-contatto-rgp-corso-base/', 'viglietti'),
+ ('orto', 'Ortocheratologia', 'Le lenti a contatto notturne', 'Avanzato', '647', '215,67', P + 'ortocheratologia-corso-premium-con-attestato-finale-dott-charles-di-benedetto/', 'dibenedetto'),
+ ('lampada', 'Lampada a fessura', 'Masterclass sul segmento anteriore', 'Masterclass', '89', '29,67', P + 'masterclass-lampada-a-fessura/', 'mosci'),
+ ('lac', 'Lenti a contatto morbide multifocali', 'Masterclass con attestato', 'Masterclass', '297', '99', P + 'lenti-a-contatto-morbide-multifocali-corso-masterclass-con-attestato-finale-marco-di-somma-e-andrea-astarita/', 'disomma'),
 ]
 DOCENTI = [
  ('astarita', 'Andrea Astarita', 'Esame visivo, lenti progressive, astigmatismo'),
@@ -49,6 +50,7 @@ DOCENTI = [
  ('mosci', 'Marta Mosci', 'Masterclass lampada a fessura'),
  ('jablanovic', 'Marko Jablanovic', 'Vendita consulenziale'),
 ]
+NOMI.update({f: n for f, n, _ in DOCENTI})
 TEST = [
  ('LR', 'Leonardo R.', 'Masterclass Lenti progressive', 'Corso veramente ben fatto, il cui valore aggiunto è la relazione che Andrea fornisce tra le evidenze scientifiche e il protocollo applicativo. A distanza di un paio di settimane da quando l’ho finito mi sento molto più consapevole durante la proposta e la consegna.'),
  ('CS', 'Chiara S.', 'Visual Training Optometrico', 'Il docente ha delle ottime doti comunicative ed è in grado di trasmettere i contenuti in modo chiaro ed efficace. Consiglio a tutti i colleghi professionisti della visione di frequentare questo corso per entrare nel mondo del visual training.'),
@@ -101,12 +103,14 @@ gift_form_css = '''<style>.og-giftform{background:#fff;border:1px solid #E6EBF0;
 stats = sec('''<div class="og-stats"><div class="og-stat"><strong>6.000+</strong><span>professionisti seguono Optometria Giovane</span></div><div class="og-stat"><strong>20</strong><span>corsi online con attestato finale</span></div></div>''')
 
 def course(i, c):
-    k, nome, info, lvl, prezzo, rata, link = c
-    bg, fg = COLORI[i % 3]
+    k, nome, info, lvl, prezzo, rata, link, doc = c
+    bg, fg = LIV[lvl]
     lab, paths = ILL[k]
+    dn = NOMI[doc]
     return (f'<a class="og-course" href="{link}"><div class="og-course-img" style="background:{bg};color:{fg}">'
             f'<svg role="img" aria-label="{lab}" width="150" height="96" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
             f'<span class="og-lvl">{lvl}</span></div><div class="og-course-body"><strong>{nome}</strong><span class="og-info">{info}</span>'
+            f'<span class="og-doc"><img src="{img("docente-" + doc + ".jpg")}" alt="" width="32" height="32" loading="lazy"><span>{dn}</span></span>'
             f'<span class="og-price"><b>{prezzo} €</b><small>o 3 rate da {rata} € senza interessi</small></span>'
             f'<span class="og-more"><span>Scopri di più</span></span></div></a>')
 
@@ -136,7 +140,7 @@ faq = sec('<div class="og-wrap og-sec"><section class="og-faq"><h2 class="og-h2"
 
 footer = sec(f'''<footer class="og-foot"><div class="og-wrap og-foot-grid">
 <div class="og-foot-col" style="gap:16px"><img src="{img('logo-white.png')}" alt="Optometria Giovane" width="195" height="40"><p style="line-height:1.6">L'optometria che ti serve davvero in centro ottico. Formazione online per ottici e optometristi dal 2019.</p></div>
-<div class="og-foot-col"><strong>FORMAZIONE</strong><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/negozio/?s=webinar&amp;post_type=product">Webinar</a><a href="{S}/corsi-di-optometria-in-aula/">Corsi in aula</a><a href="{S}/blog/">Blog</a></div>
+<div class="og-foot-col"><strong>FORMAZIONE</strong><a href="{S}/corsi-di-optometria/">Corsi online</a><a href="{S}/negozio/?s=webinar&amp;post_type=product">Webinar</a><a href="{S}/blog/">Blog</a></div>
 <div class="og-foot-col"><strong>PER I PROFESSIONISTI</strong><a href="{S}/aziende/">Formazione per il centro ottico</a><a href="{S}/chi-sono/">Chi sono</a><a href="{S}/contatti/">Contatti</a></div>
 <div class="og-foot-col"><strong>NEWSLETTER GRATUITA</strong><p style="line-height:1.5">Il caso del lunedì e le news del giovedì nella tua email.</p><a class="og-btn og-btn-blue" href="{S}/newsletter/">Iscriviti gratis</a>
 <a href="https://www.instagram.com/optometria_giovane/">Instagram @optometria_giovane</a><a href="https://www.linkedin.com/company/79716202/">LinkedIn Optometria Giovane</a><a href="mailto:optometria.giovane@gmail.com">optometria.giovane@gmail.com</a></div>
