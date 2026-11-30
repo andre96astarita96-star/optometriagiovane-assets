@@ -129,7 +129,7 @@ test = sec('''<div class="og-wrap og-sec"><div class="og-head"><h2 class="og-h2"
 
 about = sec(f'''<div class="og-wrap og-sec"><section class="og-about"><div class="og-about-img"><img src="{img('andrea-chi-sono.webp')}" alt="Andrea Astarita" loading="lazy" width="333" height="320"></div>
 <div class="og-card og-about-txt"><span class="og-kicker">Chi sono</span><h2>Andrea Astarita, optometrista</h2>
-<p>Optometrista in una clinica oculistica e docente di Clinica Optometrica. Master in Visione e Postura e in Visual Training, specializzazione in calcolo IOL al Barraquer. Nel 2019 ho fondato Optometria Giovane per portare in negozio quello che vedo ogni giorno in clinica.</p>
+<p>Optometrista in clinica oculistica e docente di Clinica Optometrica. Master in Visione e Postura e in Visual Training, specializzazione in calcolo IOL al Barraquer. Nel 2019 ho fondato Optometria Giovane per portare in negozio quello che vedo ogni giorno in clinica.</p>
 <a href="{S}/chi-sono/" style="font-weight:700">La mia storia →</a></div></section></div>''')
 
 faq = sec('<div class="og-wrap og-sec"><section class="og-faq"><h2 class="og-h2">Domande frequenti</h2>' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ) + '</section></div>')
