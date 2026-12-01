@@ -1,0 +1,51 @@
+/* Optometria Giovane: stile nuovo per le pagine dei corsi Tutor LMS (/courses/...) */
+body.single-courses{background:#F5F8FB!important;font-family:Inter,system-ui,sans-serif!important;color:#0B0D12}
+body.single-courses .navbar-area,body.single-courses .page-title-area,body.single-courses .footer-area,body.single-courses .go-top,body.single-courses .preloader{display:none!important}
+body.single-courses .tutor-wrap.tutor-page-wrap{background:transparent!important;padding-top:0!important}
+body.single-courses .tutor-course-details-page{max-width:1240px!important;padding:0 24px!important;margin:32px auto 0!important}
+body.single-courses .tutor-course-details-page-main{gap:28px}
+/* testata del corso */
+body.single-courses .tutor-course-details-tab{margin-top:0!important}
+body.single-courses .tutor-course-details-header{position:relative;background:var(--og-liv,linear-gradient(135deg,#45BBEF,#0C7FB8));color:var(--og-ink,#fff);border-radius:28px;padding:40px 40px 36px;margin-bottom:28px!important;overflow:hidden}
+body.single-courses .tutor-course-details-header *{color:inherit!important}
+body.single-courses .og-c-kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#0B0D12!important;padding:7px 12px;border-radius:999px;margin-bottom:16px}
+body.single-courses .tutor-course-details-title{font-family:Poppins,sans-serif!important;font-size:40px!important;line-height:1.1!important;font-weight:700!important;margin:10px 0 0!important;max-width:620px;letter-spacing:0}
+body.single-courses .tutor-course-details-ratings .tutor-ratings-stars span{color:#FFD15C!important}
+body.single-courses .tutor-course-details-top{font-size:15px;opacity:.95}
+body.single-courses .tutor-course-details-top a{text-decoration:underline}
+body.single-courses .tutor-course-details-top .tutor-course-details-actions{display:none!important}
+body.single-courses .og-c-ill{position:absolute;right:28px;bottom:18px;width:190px;height:126px;opacity:.95;pointer-events:none}
+/* tab e contenuti */
+body.single-courses .tutor-course-details-tab .tutor-nav{border:0!important;gap:8px;margin-bottom:24px!important;flex-wrap:wrap}
+body.single-courses .tutor-course-details-tab .tutor-nav-link{border:1.5px solid #C9D3DD!important;border-radius:999px!important;padding:10px 18px!important;font-weight:600!important;color:#0B0D12!important;background:#fff!important;font-size:15px!important}
+body.single-courses .tutor-course-details-tab .tutor-nav-link.is-active{background:#0B0D12!important;border-color:#0B0D12!important;color:#fff!important}
+body.single-courses .tutor-course-details-tab .tutor-nav-link:after{display:none!important}
+body.single-courses .tab-body-item.is-active{background:#fff;border:1px solid #E6EBF0;border-radius:24px;padding:32px}
+body.single-courses .tutor-course-details-content h2,body.single-courses .tutor-course-details-widget-title,body.single-courses .tab-body-item h3{font-family:Poppins,sans-serif!important;font-size:24px!important;font-weight:700!important;color:#0B0D12!important}
+body.single-courses .tutor-course-details-content{font-size:16px!important;line-height:1.65!important;color:#3D4551!important}
+body.single-courses .tutor-btn-show-more{color:#0C7FB8!important;font-weight:700!important}
+body.single-courses .tutor-course-details-widget-col-2 .tutor-course-details-widget-list li:before,body.single-courses .tutor-course-details-widget-list .tutor-icon-bullet-point{color:#1FA2E0!important}
+body.single-courses .tutor-accordion-item{border:1px solid #E6EBF0!important;border-radius:16px!important;overflow:hidden;margin-bottom:10px!important;background:#fff}
+body.single-courses .tutor-accordion-item-header{font-family:Poppins,sans-serif;font-weight:600!important;padding:18px 20px!important;background:#F5F8FB!important}
+body.single-courses .tutor-accordion-item-header.is-active{background:#E3F4FC!important}
+body.single-courses .tutor-course-content-list-item{padding:12px 20px!important}
+/* colonna destra */
+body.single-courses .tutor-single-course-sidebar{position:sticky;top:24px}
+body.single-courses .tutor-video-player{border-radius:24px!important;overflow:hidden}
+body.single-courses .tutor-sidebar-card{border:1px solid #E6EBF0!important;border-radius:24px!important;box-shadow:0 10px 30px rgba(11,13,18,.06)!important;margin-top:20px!important;overflow:hidden}
+body.single-courses .tutor-sidebar-card .tutor-card-body{padding:28px!important}
+body.single-courses .tutor-course-sidebar-card-pricing .amount{font-family:Poppins,sans-serif;font-size:34px!important;color:#0B0D12}
+body.single-courses .og-c-rate{display:block;font-size:14px;color:#5B6573;margin-top:6px}
+body.single-courses .og-c-rate b{color:#0C7FB8}
+body.single-courses .tutor-btn-primary,body.single-courses .tutor-add-to-cart-button,body.single-courses .tutor-btn-primary:hover{background:#0B0D12!important;border-color:#0B0D12!important;color:#fff!important;border-radius:14px!important;font-weight:700!important;padding:16px!important;font-size:16px!important}
+body.single-courses .tutor-btn-outline-primary{border-color:#0B0D12!important;color:#0B0D12!important;border-radius:14px!important;font-weight:700!important}
+body.single-courses .og-c-trust{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#3D4551}
+body.single-courses .og-c-trust li{display:flex;gap:8px;align-items:center}
+body.single-courses .og-c-trust li:before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:#E3F4FC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C7FB8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+body.single-courses .tutor-sidebar-card .tutor-card-footer{background:#F5F8FB!important;padding:20px 28px!important;border-top:1px solid #E6EBF0!important}
+body.single-courses .tutor-course-details-widget{background:#fff;border:1px solid #E6EBF0;border-radius:24px;padding:24px!important;margin-top:20px!important}
+body.single-courses .og-c-doc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #E6EBF0;border-radius:24px;padding:20px;margin-top:20px}
+body.single-courses .og-c-doc img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top}
+body.single-courses .og-c-doc small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#0C7FB8;text-transform:uppercase}
+body.single-courses .og-c-doc strong{font-family:Poppins,sans-serif;font-size:18px}
+@media (max-width:991px){body.single-courses .tutor-course-details-title{font-size:30px!important}body.single-courses .og-c-ill{display:none}body.single-courses .tutor-course-details-header{padding:28px}body.single-courses .tab-body-item.is-active{padding:22px}body.single-courses .tutor-single-course-sidebar{position:static}}
