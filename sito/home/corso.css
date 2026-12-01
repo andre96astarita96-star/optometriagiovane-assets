@@ -1,5 +1,5 @@
 /* Optometria Giovane: stile nuovo per le pagine dei corsi Tutor LMS (/courses/...) */
-body.single-courses{background:#F5F8FB!important;font-family:Inter,system-ui,sans-serif!important;color:#0B0D12}
+body.single-courses{--tutor-color-primary:#0C7FB8;--tutor-color-primary-rgb:12,127,184;--tutor-color-primary-hover:#0B0D12;background:#F5F8FB!important;font-family:Inter,system-ui,sans-serif!important;color:#0B0D12}
 body.single-courses .navbar-area,body.single-courses .page-title-area,body.single-courses .footer-area,body.single-courses .go-top,body.single-courses .preloader{display:none!important}
 body.single-courses .tutor-wrap.tutor-page-wrap{background:transparent!important;padding-top:0!important}
 body.single-courses .tutor-course-details-page{max-width:1240px!important;padding:0 24px!important;margin:32px auto 0!important}
@@ -27,7 +27,9 @@ body.single-courses .tutor-btn-show-more{color:#0C7FB8!important;font-weight:700
 body.single-courses .tutor-course-details-widget-col-2 .tutor-course-details-widget-list li:before,body.single-courses .tutor-course-details-widget-list .tutor-icon-bullet-point{color:#1FA2E0!important}
 body.single-courses .tutor-accordion-item{border:1px solid #E6EBF0!important;border-radius:16px!important;overflow:hidden;margin-bottom:10px!important;background:#fff}
 body.single-courses .tutor-accordion-item-header{font-family:Poppins,sans-serif;font-weight:600!important;padding:18px 20px!important;background:#F5F8FB!important}
+body.single-courses .tutor-accordion-item-header,body.single-courses .tutor-accordion-item-header *{color:#0B0D12!important}
 body.single-courses .tutor-accordion-item-header.is-active{background:#E3F4FC!important}
+body.single-courses .tutor-accordion-item-header.is-active,body.single-courses .tutor-accordion-item-header.is-active *{color:#0C7FB8!important}
 body.single-courses .tutor-course-content-list-item{padding:12px 20px!important}
 /* colonna destra */
 body.single-courses .tutor-single-course-sidebar{position:sticky;top:24px}
