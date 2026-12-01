@@ -25,5 +25,6 @@ var top=document.querySelector('.tutor-course-details-top');var by=top&&top.text
 var side=document.querySelector('.tutor-single-course-sidebar');if(by&&side){var n=by[1].replace(/\\s+e\\s+.*/,'').trim();var nm=Object.keys(FOTO).filter(function(x){return n.indexOf(x)>-1||x.indexOf(n)>-1})[0];
 if(nm)side.insertAdjacentHTML('beforeend','<div class="og-c-doc"><img src="'+FOTO[nm]+'" alt="'+nm+'" width="64" height="64"><div><small>Il docente</small><strong>'+nm+'</strong></div></div>')}
 })();'''%(json.dumps(nav,ensure_ascii=False),json.dumps(foot,ensure_ascii=False),json.dumps(ILL),json.dumps(LIVJS),json.dumps(FOTOJS),json.dumps(SLUG_ILL))
+js=js.replace('</','<\\/')
 open('corso.js','w',encoding='utf-8').write(js)
 print(len(js))
