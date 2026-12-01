@@ -20,8 +20,6 @@ var L=LIV[liv]||LIV.Masterclass;head.style.setProperty('--og-liv',L.bg);head.sty
 var k=document.createElement('span');k.className='og-c-kick';k.textContent=liv==='Webinar'?'Webinar registrato':liv+' · Corso online con attestato';head.insertBefore(k,head.firstChild);
 var slug=location.pathname;var ill='esame';for(var s in MAP){if(slug.indexOf(s)>-1){ill=MAP[s];break}}
 head.insertAdjacentHTML('beforeend','<svg class="og-c-ill" viewBox="0 0 120 80" fill="none" stroke="'+L.ink+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ILL[ill]+'</svg>');
-var price=document.querySelector('.tutor-course-sidebar-card-pricing');if(price){var a=price.querySelector('.amount bdi, .amount');var v=a?parseFloat(a.textContent.replace(/[^0-9,]/g,'').replace(',','.')):0;
-if(v>0){var r=Math.ceil(v*100/3)/100;price.insertAdjacentHTML('afterend','<span class="og-c-rate">oppure <b>3 rate da '+r.toFixed(2).replace('.',',').replace(',00','')+' €</b> senza interessi con Klarna o PayPal</span>')}}
 var btn=document.querySelector('.tutor-sidebar-card .tutor-card-body form, .tutor-sidebar-card .tutor-card-body .tutor-btn');if(btn&&!document.querySelector('.og-c-trust'))btn.insertAdjacentHTML('afterend','<ul class="og-c-trust"><li>Accesso a vita alle lezioni</li><li>Attestato di frequenza finale</li><li>Da computer, tablet e telefono</li></ul>');
 var top=document.querySelector('.tutor-course-details-top');var by=top&&top.textContent.match(/di\\s+([A-ZÀ-Ü][\\wÀ-ü']+(?:\\s+(?:Di|De|Del|Della)?\\s*[A-ZÀ-Ü][\\wÀ-ü']+)+)/);
 var side=document.querySelector('.tutor-single-course-sidebar');if(by&&side){var n=by[1].replace(/\\s+e\\s+.*/,'').trim();var nm=Object.keys(FOTO).filter(function(x){return n.indexOf(x)>-1||x.indexOf(n)>-1})[0];
