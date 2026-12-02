@@ -1,0 +1,9 @@
+2026-11-25-cover-test/slides.html
+WORKFLOW.md
+assets/avatar.png
+assets/logo-black.png
+assets/logo-white.png
+elenco.txt
+mercoledi.css
+render.py
+storico.md
