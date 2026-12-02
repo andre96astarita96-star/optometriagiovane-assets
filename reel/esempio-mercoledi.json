@@ -1,0 +1,236 @@
+{
+ "formato": "CASO CLINICO",
+ "musica": "musica.mp3",
+ "musica_inizio": 14.884,
+ "bpm": 83.354,
+ "voce": "voce.mp3",
+ "voce_inizio": 0.0,
+ "sfx_volume": 0.7,
+ "scene": [
+  {
+   "tipo": "gancio",
+   "pill": "CASO CLINICO",
+   "righe": [
+    {
+     "t": "25 anni"
+    },
+    {
+     "t": "10/10 naturale"
+    },
+    {
+     "t": "Autorefrattometro:"
+    },
+    {
+     "t": "emmetrope",
+     "evid": true
+    },
+    {
+     "t": "Lo mandi a casa?"
+    }
+   ],
+   "clip": [
+    "broll-16.mp4",
+    "broll-07.mp4"
+   ],
+   "ogni": 4.5,
+   "secondi": 6.359
+  },
+  {
+   "tipo": "timbro",
+   "testo": "ERRORE",
+   "tono": "red",
+   "secondi": 1.011
+  },
+  {
+   "tipo": "frase",
+   "pill": "IL PAZIENTE",
+   "righe": [
+    {
+     "t": "Cefalea ogni sera dopo 8 ore al PC"
+    },
+    {
+     "t": "Il positivo è nascosto",
+     "stile": "evid"
+    }
+   ],
+   "clip": [
+    "broll-33.mp4",
+    "broll-06.mp4"
+   ],
+   "anim": {
+    "tipo": "occhio_ipermetrope",
+    "inizio": 0.28,
+    "etichetta": "Accomoda per portare il fuoco sulla retina"
+   },
+   "secondi": 9.975
+  },
+  {
+   "tipo": "passo",
+   "pill": "LA SEQUENZA",
+   "num": 1,
+   "titolo": "Autorefrattometro",
+   "sotto": "senza cicloplegia fa accomodare: sottostima il positivo",
+   "clip": [
+    "broll-18.mp4"
+   ],
+   "anim": {
+    "tipo": "autorefrattometro",
+    "inizio": 0.12,
+    "etichetta": "Valori di esempio"
+   },
+   "secondi": 6.091
+  },
+  {
+   "tipo": "passo",
+   "pill": "LA SEQUENZA",
+   "num": 2,
+   "titolo": "Cover test da vicino",
+   "sotto": "esoforia di 6 diottrie prismatiche",
+   "clip": [
+    "broll-27.mp4"
+   ],
+   "anim": {
+    "tipo": "cover_test",
+    "inizio": 0.08,
+    "etichetta": "Sotto l'occlusore l'occhio devia verso il naso"
+   },
+   "secondi": 5.79
+  },
+  {
+   "tipo": "passo",
+   "pill": "LA SEQUENZA",
+   "num": 3,
+   "titolo": "Schiascopia con fogging",
+   "sotto": "fissa lontano, l'altro occhio annebbiato",
+   "clip": [
+    "7248403-hd_1080_1920_24fps.mp4"
+   ],
+   "anim": {
+    "tipo": "schiascopia",
+    "inizio": 0.12,
+    "etichetta": "Neutro a +1,50 OD e OS"
+   },
+   "secondi": 7.243
+  },
+  {
+   "tipo": "passo",
+   "pill": "LA SEQUENZA",
+   "num": 4,
+   "titolo": "Massimo positivo",
+   "sotto": "da +2,25 togli 0,25 solo se l'AV migliora",
+   "clip": [
+    "broll-39.mp4",
+    "broll-43.mp4"
+   ],
+   "ogni": 6,
+   "anim": {
+    "tipo": "scala",
+    "inizio": 0.1,
+    "passo_s": 0.72
+   },
+   "secondi": 8.156
+  },
+  {
+   "tipo": "passo",
+   "pill": "LA SEQUENZA",
+   "num": 5,
+   "titolo": "Stop al primo 10/10",
+   "sotto": "+1,00 OO, poi bilanciamento binoculare",
+   "clip": [
+    "broll-12.mp4"
+   ],
+   "anim": {
+    "tipo": "bilancia",
+    "inizio": 0.15,
+    "valore": "+1,00",
+    "esito": "10/10 OO"
+   },
+   "secondi": 6.021
+  },
+  {
+   "tipo": "grafico",
+   "titolo": "Dove si nasconde il positivo",
+   "barre": [
+    {
+     "etichetta": "Autorefrattometro",
+     "valore": 0.25,
+     "mostra": "+0,25",
+     "tono": "grey"
+    },
+    {
+     "etichetta": "Soggettivo (massimo positivo)",
+     "valore": 1.0,
+     "mostra": "+1,00",
+     "tono": "sky"
+    },
+    {
+     "etichetta": "Schiascopia con fogging",
+     "valore": 1.5,
+     "mostra": "+1,50",
+     "tono": "red"
+    }
+   ],
+   "conclusione": "0,50 D di ipermetropia latente",
+   "fonte_testo": "Valori di esempio",
+   "clip": [
+    "broll-05.mp4",
+    "broll-08.mp4",
+    "broll-04.mp4"
+   ],
+   "secondi": 7.213
+  },
+  {
+   "tipo": "frase",
+   "pill": "LA SOLUZIONE",
+   "righe": [
+    {
+     "t": "+1,00 OO",
+     "stile": "grande"
+    },
+    {
+     "t": "Controllo a 4–6 settimane"
+    },
+    {
+     "t": "il positivo accettato spesso aumenta",
+     "stile": "piccolo"
+    }
+   ],
+   "clip": [
+    "broll-35.mp4"
+   ],
+   "anim": {
+    "tipo": "calendario",
+    "inizio": 0.3,
+    "badge": "4–6"
+   },
+   "secondi": 6.032
+  },
+  {
+   "tipo": "lista",
+   "pill": "QUANDO INVIARE ALL'OCULISTA",
+   "grande": "Cicloplegia dall'oculista se:",
+   "voci": [
+    "i sintomi restano con la correzione",
+    "schiascopia e soggettivo: oltre 1 D di differenza",
+    "AV sotto 10/10, diplopia o strabismo"
+   ],
+   "tempi": [
+    0.12,
+    0.42,
+    0.72
+   ],
+   "secondi": 6.532
+  },
+  {
+   "tipo": "fine",
+   "titolo": "Scrivi CASO",
+   "sotto": "nei commenti: ti mando la scheda in DM",
+   "cta": [
+    "SCRIVI CASO nei commenti",
+    "MANDALO al collega"
+   ],
+   "corso": "Avanzato | Anomalie della Visione Binoculare",
+   "secondi": 6.4
+  }
+ ]
+}
