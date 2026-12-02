@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reel di Optometria Giovane (sabato, mercoledì…) — montaggio dinamico.
+"""Reel del sabato di Optometria Giovane — montaggio dinamico.
 
 Uso:  python3 reel-dinamico.py storia.json uscita.mp4 [--anteprima t1 t2 ...]
 
@@ -17,18 +17,11 @@ Tipi di scena:
   punti    {domanda, punti:[{t, sotto?}], clip:[...]}           domanda, poi un punto per taglio
   regola   {pill, grande, testo}                               fondo azzurro
   fine     {corso, titolo?, sotto?, cta:[max 2 frasi da max 30 caratteri]}  chiusura con foto
-  passo    {pill?, num, titolo, sotto?, clip:[...], anim?}       passo numerato di una sequenza (es. "1 Autorefrattometro")
-  lista    {pill, grande, voci:[...], tempi?:[0-1 per voce]}      fondo azzurro, voci che entrano una alla volta
-Opzioni: in "gancio" e "passo" "ogni" = battiti tra un taglio di B-roll e l'altro (gancio 1.0 di default: usa 4-5 per
-  pochi cambi); in "grafico" "fonte_testo" sostituisce la riga "Fonte: ..." (es. "Valori di esempio").
 Ogni scena accetta "battiti" per forzare la durata (altrimenti calcolata dalla lunghezza dei testi),
 oppure "secondi" (durata esatta, usata quando c'è la voce: un paragrafo di voce per scena).
 Animazioni disegnate (facoltative): in ogni scena "anim": {"tipo": ..., "inizio": 0.3, "etichetta": "...", "y": px?}
   e nei punti di "punti" (ogni punto può avere "anim"). Tipi: occhio_miope, occhio_corretto, allungamento, defocus,
-  studio, check, croce, calendario (badge: "4–6"), freccia_su, freccia_giu,
-  occhio_ipermetrope (fuoco dietro la retina, poi il cristallino accomoda), autorefrattometro (righe:[...], timbro),
-  cover_test (valore: "6 Δ"), schiascopia (valori:["+0,50","+1,00","+1,50"] fino al neutro),
-  scala (righe:[[lente, AV],...], passo_s: secondi per riga), bilancia (valore, esito). Vanno sotto il testo della scena (posizione automatica;
+  studio, check, croce, calendario, freccia_su, freccia_giu. Vanno sotto il testo della scena (posizione automatica;
   con un'animazione i testi della scena si rimpiccioliscono). "etichetta" max 38 caratteri.
 Effetti sonori: generati in automatico (whoosh sui tagli, impatti su timbri e tremolii, pop sulle parole,
   tick sui numeri, ding, glitch, salite); "sfx": false per toglierli, "sfx_volume" (default 1.0) per regolarli.
@@ -214,10 +207,15 @@ for sc in S['scene']:
         rstep = min(0.5, max(0.25, (n - 1.5) / max(1, len(righe))))
         add_clips(b0, b1, clips, sc.get('ogni', 1.0), sc.get('scuro', 0.65))
         els.append(E(pill_img(sc.get('pill', S.get('formato', '')), WHITE, BLK), 80, 330, b0 * P + 0.02, b1 * P, 'slam'))
-        items = [(text_img(r['t'], FX, 104, WHITE, box=SKY if r.get('evid') else NONE, pad=(22, 4), maxw=960, fit=True),
-                  (b0 + min(1, n * 0.15) + rstep * i) * P, b1 * P, 'pop') for i, r in enumerate(righe)]
-        els += stack(items, 470, 14, x=58)
-        fx['glitch'].append(((b1 - 0.25) * P, (b1 + 0.1) * P))
+        items = []
+        for i, r in enumerate(righe):
+            if r.get('rosso'): im = text_img(r['t'], FX, 140, WHITE, box=RED, pad=(26, 6), maxw=980, fit=True)
+            else: im = text_img(r['t'], FX, r.get('size', 104), WHITE, box=SKY if r.get('evid') else NONE, pad=(22, 4), maxw=960, fit=True)
+            t0_ = b0 * P + r['at'] if 'at' in r else (b0 + min(1, n * 0.15) + rstep * i) * P
+            items.append((im, t0_, b1 * P, 'slam' if r.get('rosso') else 'pop'))
+            if r.get('rosso'): fx['shake'].append((t0_ + 0.12, 0.35, 20)); fx['redflash'].append(t0_ + 0.12)
+        els += stack(items, sc.get('y', 470), 14, x=58)
+        if not sc.get('no_glitch'): fx['glitch'].append(((b1 - 0.25) * P, (b1 + 0.1) * P))
     elif tipo == 'timbro':
         n = sc.get('battiti', 3); b0, b1 = b, b + n
         solids.append((b0 * P, b1 * P, BLK)); col = TONI.get(sc.get('tono', 'red'), RED)
@@ -741,6 +739,37 @@ def soft_cut(seg, t, fr):
     _TR['last'] = fr.copy(); _TR['last_t'] = t
     return out
 
+SUBS = []
+if S.get('sottotitoli'):
+    W_ = json.load(open(os.path.join(BASE, S['sottotitoli'])))
+    cur = []
+    for w in W_:
+        L = len(' '.join(x['text'] for x in cur))
+        if cur and (L + 1 + len(w['text']) > 22 or w['start'] - cur[-1]['end'] > 0.3): SUBS.append(cur); cur = []
+        cur.append(w)
+        e = w['text'][-1]
+        if len(cur) >= 4 or e in '.?!' or (e in ',:' and len(cur) >= 2): SUBS.append(cur); cur = []
+    if cur: SUBS.append(cur)
+SUB_Y = S.get('sottotitoli_y', 1545)
+def draw_subs(fr, t, end):
+    if end or not SUBS: return
+    g = next((g for i, g in enumerate(SUBS) if g[0]['start'] - 0.05 <= t < (SUBS[i + 1][0]['start'] - 0.05 if i + 1 < len(SUBS) else g[-1]['end'] + 0.4)), None)
+    if not g: return
+    f = font(FX, 62); sp = f.getlength(' ')
+    words = [w['text'].strip('.,:?!…') or w['text'] for w in g]
+    tw = sum(f.getlength(w) for w in words) + sp * (len(words) - 1)
+    ov = Image.new('RGBA', (W, H), NONE); d = ImageDraw.Draw(ov)
+    x = (W - tw) / 2; lt = t - g[0]['start']; k = 0.85 + 0.15 * back(lt / 0.18)
+    d.rounded_rectangle([x - 28, SUB_Y - 14, x + tw + 28, SUB_Y + 84], 22, fill=(11, 13, 18, 170))
+    for w, ww in zip(words, g):
+        on = ww['start'] - 0.03 <= t
+        col = (255, 214, 102) if on and t < ww['end'] + 0.12 else (WHITE if on else (200, 205, 215))
+        d.text((x, SUB_Y), w, font=f, fill=col); x += f.getlength(w) + sp
+    if k < 1:
+        bb = ov.crop((0, SUB_Y - 20, W, SUB_Y + 100)); bb = bb.resize((int(W * k), int(120 * k)))
+        ov = Image.new('RGBA', (W, H), NONE); ov.alpha_composite(bb, ((W - bb.width) // 2, SUB_Y - 20 + (120 - bb.height) // 2))
+    fr.alpha_composite(ov)
+
 def render(t):
     end = next((s for s in specials if s[0] == 'end' and s[1] <= t < s[2]), None)
     sol = next((s for s in solids if s[0] <= t < s[1]), None)
@@ -765,6 +794,7 @@ def render(t):
             elif kind == 'chart': draw_chart(fr, t, data)
     for a in anims:
         if a[0] <= t < a[1]: draw_anim(fr, t, a)
+    draw_subs(fr, t, bool(end))
     if not end:
         fr.alpha_composite(logo_w, (80, 150))
         ImageDraw.Draw(fr).rectangle([0, 0, int(W * t / TOTAL), 10], fill=WHITE if sol and sol[2] == SKY else SKY)

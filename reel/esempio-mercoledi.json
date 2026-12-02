@@ -10,95 +10,75 @@
   {
    "tipo": "gancio",
    "pill": "CASO CLINICO",
-   "righe": [
-    {
-     "t": "25 anni"
-    },
-    {
-     "t": "10/10 naturale"
-    },
-    {
-     "t": "Autorefrattometro:"
-    },
-    {
-     "t": "emmetrope",
-     "evid": true
-    },
-    {
-     "t": "Lo mandi a casa?"
-    }
-   ],
+   "no_glitch": true,
+   "ogni": 3.5,
    "clip": [
     "broll-16.mp4",
     "broll-07.mp4"
    ],
-   "ogni": 4.5,
-   "secondi": 6.359
-  },
-  {
-   "tipo": "timbro",
-   "testo": "ERRORE",
-   "tono": "red",
-   "secondi": 1.011
-  },
-  {
-   "tipo": "frase",
-   "pill": "IL PAZIENTE",
    "righe": [
     {
-     "t": "Cefalea ogni sera dopo 8 ore al PC"
+     "t": "10/10 naturale",
+     "at": 0.0
     },
     {
-     "t": "Il positivo è nascosto",
-     "stile": "evid"
+     "t": "eppure è",
+     "at": 1.6296296296296295
+    },
+    {
+     "t": "IPERMETROPE",
+     "rosso": true,
+     "at": 2.212962962962963
+    },
+    {
+     "t": "5 test per scoprirlo",
+     "evid": true,
+     "at": 3.1666666666666665,
+     "size": 92
     }
-   ],
-   "clip": [
-    "broll-33.mp4",
-    "broll-06.mp4"
    ],
    "anim": {
     "tipo": "occhio_ipermetrope",
-    "inizio": 0.28,
-    "etichetta": "Accomoda per portare il fuoco sulla retina"
+    "inizio": 0.42
    },
-   "secondi": 9.975
+   "secondi": 5.037
   },
   {
    "tipo": "passo",
-   "pill": "LA SEQUENZA",
+   "pill": "TEST 1/5",
    "num": 1,
    "titolo": "Autorefrattometro",
-   "sotto": "senza cicloplegia fa accomodare: sottostima il positivo",
+   "sotto": "senza cicloplegia può indurre uno shift miopico",
    "clip": [
     "broll-18.mp4"
    ],
    "anim": {
     "tipo": "autorefrattometro",
     "inizio": 0.12,
-    "etichetta": "Valori di esempio"
+    "etichetta": "Valori di esempio",
+    "timbro": "SHIFT MIOPICO"
    },
-   "secondi": 6.091
+   "secondi": 6.185
   },
   {
    "tipo": "passo",
-   "pill": "LA SEQUENZA",
+   "pill": "TEST 2/5",
    "num": 2,
    "titolo": "Cover test da vicino",
-   "sotto": "esoforia di 6 diottrie prismatiche",
+   "sotto": "l'accomodazione influenza le vergenze",
    "clip": [
     "broll-27.mp4"
    ],
    "anim": {
     "tipo": "cover_test",
     "inizio": 0.08,
-    "etichetta": "Sotto l'occlusore l'occhio devia verso il naso"
+    "etichetta": "Esoforia da vicino: 6 diottrie prismatiche"
    },
-   "secondi": 5.79
+   "secondi": 6.037
   },
   {
    "tipo": "passo",
-   "pill": "LA SEQUENZA",
+   "pill": "TEST 3/5",
    "num": 3,
    "titolo": "Schiascopia con fogging",
    "sotto": "fissa lontano, l'altro occhio annebbiato",
@@ -110,11 +90,11 @@
     "inizio": 0.12,
     "etichetta": "Neutro a +1,50 OD e OS"
    },
-   "secondi": 7.243
+   "secondi": 7.528
   },
   {
    "tipo": "passo",
-   "pill": "LA SEQUENZA",
+   "pill": "TEST 4/5",
    "num": 4,
    "titolo": "Massimo positivo",
    "sotto": "da +2,25 togli 0,25 solo se l'AV migliora",
@@ -126,16 +106,42 @@
    "anim": {
     "tipo": "scala",
     "inizio": 0.1,
-    "passo_s": 0.72
+    "passo_s": 0.65,
+    "righe": [
+     [
+      "+2,25",
+      "3/10"
+     ],
+     [
+      "+2,00",
+      "4/10"
+     ],
+     [
+      "+1,75",
+      "6/10"
+     ],
+     [
+      "+1,50",
+      "8/10"
+     ],
+     [
+      "+1,25",
+      "10/10"
+     ],
+     [
+      "+1,00",
+      "12/10"
+     ]
+    ]
    },
-   "secondi": 8.156
+   "secondi": 7.732
   },
   {
    "tipo": "passo",
-   "pill": "LA SEQUENZA",
+   "pill": "TEST 5/5",
    "num": 5,
-   "titolo": "Stop al primo 10/10",
-   "sotto": "+1,00 OO, poi bilanciamento binoculare",
+   "titolo": "Massima AV, lente più positiva",
+   "sotto": "non fermarti ai 10/10: +1,00 OO, poi bilanciamento binoculare",
    "clip": [
     "broll-12.mp4"
    ],
@@ -143,9 +149,9 @@
     "tipo": "bilancia",
     "inizio": 0.15,
     "valore": "+1,00",
-    "esito": "10/10 OO"
+    "esito": "MAX AV OO"
    },
-   "secondi": 6.021
+   "secondi": 9.528
   },
   {
    "tipo": "grafico",
@@ -177,7 +183,7 @@
     "broll-08.mp4",
     "broll-04.mp4"
    ],
-   "secondi": 7.213
+   "secondi": 6.639
   },
   {
    "tipo": "frase",
@@ -203,7 +209,7 @@
     "inizio": 0.3,
     "badge": "4–6"
    },
-   "secondi": 6.032
+   "secondi": 5.37
   },
   {
    "tipo": "lista",
@@ -219,18 +225,19 @@
     0.42,
     0.72
    ],
-   "secondi": 6.532
+   "secondi": 6.046
   },
   {
    "tipo": "fine",
-   "titolo": "Scrivi CASO",
-   "sotto": "nei commenti: ti mando la scheda in DM",
+   "titolo": "Tu che test faresti?",
+   "sotto": "Ti è mai capitato? Scrivilo nei commenti",
    "cta": [
-    "SCRIVI CASO nei commenti",
+    "COMMENTA il tuo caso",
     "MANDALO al collega"
    ],
    "corso": "Avanzato | Anomalie della Visione Binoculare",
-   "secondi": 6.4
+   "secondi": 5.707
   }
- ]
+ ],
+ "sottotitoli": "esempio-mercoledi-parole.json"
 }
