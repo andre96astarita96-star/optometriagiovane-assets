@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#F5F2EC;font-family:Inter,sans-serif;color:#0B0D12;position:relative;overflow:hidden}
+.top{position:absolute;top:64px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:58px}
+.pill{font-weight:700;font-size:24px;letter-spacing:.08em;padding:10px 24px;border-radius:999px;background:#1FA2E0;color:#fff}
+.wrap{position:absolute;top:168px;left:80px;right:80px;bottom:112px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-family:Poppins;font-weight:700;font-size:58px;line-height:1.08;letter-spacing:-.015em}
+h1 em{font-style:normal;color:#1FA2E0}
+.cols{display:flex;gap:36px}
+.card{background:#fff;border-radius:26px;padding:30px 32px}
+.left{flex:1}
+.right{width:430px}
+h2{font-family:Poppins;font-weight:700;font-size:28px;margin-bottom:18px}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding-left:52px;font-size:23px;line-height:1.32;margin-bottom:16px}
+ol li:last-child{margin-bottom:0}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1FA2E0;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+ol li b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:23px}
+th{font-size:17px;text-transform:uppercase;letter-spacing:.06em;color:#5D6875;text-align:right;padding:0 0 10px;font-weight:700}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 0;border-top:1px solid #E7E2D8;text-align:right;font-variant-numeric:tabular-nums}
+td.min{font-weight:700;color:#0C7FB8}
+.small{font-size:18px;color:#5D6875;line-height:1.35;margin-top:12px}
+.formula{font-size:19px;color:#3d4650;line-height:1.45;margin-top:4px;margin-bottom:14px}
+.msg{background:#0B0D12;color:#fff;border-radius:26px;padding:26px 34px}
+.msg h3{font-family:Poppins;font-weight:600;font-size:28px;color:#1FA2E0;margin-bottom:10px}
+.msg p{font-size:23px;line-height:1.4}
+.foot{position:absolute;bottom:52px;left:80px;right:80px;font-size:21px;color:#8a929b;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="top"><img src="../../mer/assets/logo-black.png"><div class="pill">CASO CLINICO</div></div>
+<div class="wrap">
+<h1>Punto prossimo di accomodazione:<br><em>prima di dire "insufficienza", controlla la misura.</em></h1>
+
+<div class="cols">
+  <div class="card left">
+    <h2>Come misurarlo bene</h2>
+    <ol>
+      <li><b>Correzione per lontano</b> indossata</li>
+      <li><b>Mira piccola</b>: la riga più piccola leggibile da vicino</li>
+      <li><b>Avvicinamento lento</b> e costante</li>
+      <li>Stop al <b>primo sfocamento mantenuto</b></li>
+      <li>Distanza presa sempre dallo <b>stesso riferimento</b></li>
+      <li><b>Ripeti</b> e confronta i due occhi</li>
+    </ol>
+  </div>
+  <div class="card right">
+    <h2>Valori attesi (Hofstetter)</h2>
+    <div class="formula">Minimo = 15 − 0,25 × età<br>Medio = 18,5 − 0,3 × età</div>
+    <table>
+      <tr><th>Età</th><th>Minimo</th><th>Medio</th></tr>
+      <tr><td>10</td><td class="min">12,5 D</td><td>15,5 D</td></tr>
+      <tr><td>20</td><td class="min">10 D</td><td>12,5 D</td></tr>
+      <tr><td>30</td><td class="min">7,5 D</td><td>9,5 D</td></tr>
+      <tr><td>40</td><td class="min">5 D</td><td>6,5 D</td></tr>
+      <tr><td>45</td><td class="min">3,75 D</td><td>5 D</td></tr>
+    </table>
+    <div class="small">PPA (cm) ≈ 100 / ampiezza (D).<br>A 30 anni il minimo equivale a circa 13 cm.</div>
+  </div>
+</div>
+
+<div class="msg">
+  <h3>Quando inviare all'oculista</h3>
+  <p>Differenza tra i due occhi superiore a 1 D · calo improvviso · anisocoria o altri segni associati · farmaci con effetto anticolinergico</p>
+</div>
+</div>
+<div class="foot"><span>Valori indicativi, da interpretare con il quadro clinico</span><span>optometriagiovane.it</span></div>
+</body></html>
