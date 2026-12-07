@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#F5F2EC;font-family:Inter,sans-serif;color:#0B0D12;position:relative;overflow:hidden}
+.top{position:absolute;top:64px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:58px}
+.pill{font-weight:700;font-size:24px;letter-spacing:.08em;padding:10px 24px;border-radius:999px;background:#1FA2E0;color:#fff}
+.wrap{position:absolute;top:168px;left:80px;right:80px;bottom:112px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-family:Poppins;font-weight:700;font-size:58px;line-height:1.08;letter-spacing:-.015em}
+h1 em{font-style:normal;color:#1FA2E0}
+.cols{display:flex;gap:36px}
+.card{background:#fff;border-radius:26px;padding:30px 32px;flex:1}
+.lab{font-size:17px;text-transform:uppercase;letter-spacing:.08em;color:#5D6875;font-weight:700;margin-bottom:14px}
+.big{font-family:Poppins;font-weight:700;font-size:56px;line-height:1;color:#0C7FB8}
+.big span{font-size:28px;color:#0B0D12;margin-left:6px}
+.sub{font-size:21px;color:#3d4650;margin:8px 0 18px}
+.res{font-size:23px;line-height:1.35;border-top:1px solid #E7E2D8;padding-top:16px}
+.res b{font-weight:700}
+.small{font-size:18px;color:#5D6875;line-height:1.35;margin-top:12px}
+h2{font-family:Poppins;font-weight:700;font-size:28px;margin-bottom:18px}
+ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
+ol li{counter-increment:s;position:relative;padding-left:52px;font-size:23px;line-height:1.32}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1FA2E0;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.msg{background:#0B0D12;color:#fff;border-radius:26px;padding:26px 34px}
+.msg h3{font-family:Poppins;font-weight:600;font-size:28px;color:#1FA2E0;margin-bottom:10px}
+.msg p{font-size:23px;line-height:1.4}
+.foot{position:absolute;bottom:44px;left:80px;right:80px;font-size:17px;color:#8a929b;display:flex;justify-content:space-between;gap:30px;line-height:1.35}
+</style></head><body>
+<div class="top"><img src="../../reel/logo-black.png"><div class="pill">COSA DICE LA LETTERATURA</div></div>
+<div class="wrap">
+<h1>Luce blu e occhi stanchi:<br><em>cosa dice la Cochrane.</em></h1>
+
+<div class="cols">
+  <div class="card">
+    <div class="lab">Revisione Cochrane · 2023</div>
+    <div class="big">17<span>RCT</span></div>
+    <div class="sub">619 adulti · 6 paesi</div>
+    <div class="res">Affaticamento visivo a breve termine: <b>probabilmente nessuna differenza</b> rispetto a lenti senza filtro.</div>
+    <div class="small">Certezza delle prove: bassa</div>
+  </div>
+  <div class="card">
+    <div class="lab">RCT in doppio cieco · 2021</div>
+    <div class="big">120<span>utenti</span></div>
+    <div class="sub">2 ore di lavoro al computer</div>
+    <div class="res">Sintomi: <b>nessuna differenza</b> tra filtro e lente trasparente (p&nbsp;=&nbsp;0,394).</div>
+    <div class="small">Nessuna differenza anche nella frequenza critica di fusione</div>
+  </div>
+</div>
+
+<div class="card" style="flex:none">
+  <h2>Occhi stanchi al computer: cosa controllo prima</h2>
+  <ol>
+    <li>Refrazione, anche il piccolo astigmatismo</li>
+    <li>Accomodazione e vergenze da vicino</li>
+    <li>Distanza di lavoro e pause</li>
+    <li>Segni di secchezza: se presenti, invio all'oculista</li>
+  </ol>
+</div>
+
+<div class="msg">
+  <h3>In centro ottico</h3>
+  <p>Il filtro può essere una scelta di comfort o di estetica, ma non è la risposta all'astenopia.</p>
+</div>
+</div>
+<div class="foot"><span>Fonti: Singh et al., Cochrane Database Syst Rev 2023 (CD013244) · Singh, Downie, Anderson, Am J Ophthalmol 2021</span><span>optometriagiovane.it</span></div>
+</body></html>
