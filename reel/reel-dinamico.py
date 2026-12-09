@@ -620,7 +620,7 @@ def draw_anim(fr, t, a):
             if cur: d.rounded_rectangle([x + 40, yy - 4, x + w - 40, yy + rh - 8], 14, fill=(GRN if last else SKY) + (90,))
             d.text((x + 70, yy), l_, font=font(FX, int(rh * 0.7)), fill=WHITE + (al_,))
             d.text((x + 560, yy), av, font=font(FX, int(rh * 0.7)), fill=(GRN if last else WHITE) + (al_,))
-            if i < len(righe) - 1 and not last: d.text((x + 300, yy + 4), '−0,25', font=font(FB, int(rh * 0.5)), fill=GREY + (al_,))
+            if i < len(righe) - 1 and not last and not spec.get('senza_passo'): d.text((x + 300, yy + 4), '−0,25', font=font(FB, int(rh * 0.5)), fill=GREY + (al_,))
             if last and tp > 0.25:
                 ck = x + w - 110
                 _line(d, [(ck, yy + rh * 0.35), (ck + 18, yy + rh * 0.6), (ck + 50, yy + rh * 0.1)], ease((tp - 0.25) / 0.3), GRN, 9)
@@ -633,10 +633,69 @@ def draw_anim(fr, t, a):
             px_ = cx + sx * 260; py_ = by + sx * tilt
             d.ellipse([px_ - R, py_ - R * 2.1, px_ + R, py_ - 0.1 * R], outline=SKY, width=7)
             d.text((px_ - 26, py_ - R * 1.7), lab_, font=font(FX, 34), fill=SKY)
-            d.text((px_ - 58, py_ - R * 1.15), spec.get('valore', '+1,00'), font=font(FX, 40), fill=WHITE)
+            vv = spec['valori'][0 if sx < 0 else 1] if spec.get('valori') else spec.get('valore', '+1,00')
+            fv = font(FX, 40); d.text((px_ - fv.getlength(vv) / 2, py_ - R * 1.15), vv, font=fv, fill=WHITE)
         cp = ease((lt - 1.4) / 0.4)
         if cp > 0:
             t_ = text_img(spec.get('esito', '10/10 OO'), FX, 52, BLK, box=GRN, pad=(24, 8)); ov.alpha_composite(t_, (cx - t_.width // 2, int(by + 90)))
+    elif kind == 'worth':
+        # luci di Worth: 4 luci (1 rossa, 2 verdi, 1 bianca) + stereopsi
+        R = min(h * 0.11, 46); px = cx - 210
+        pos = [(px, cy - R * 2.4, RED), (px - R * 2.4, cy, GRN), (px + R * 2.4, cy, GRN), (px, cy + R * 2.4, WHITE)]
+        for i, (lx, ly, col) in enumerate(pos):
+            pp = back((lt - 0.2 - 0.25 * i) / 0.35)
+            if pp <= 0: continue
+            r = R * pp; d.ellipse([lx - r, ly - r, lx + r, ly + r], fill=col)
+        if lt > 1.4:
+            t_ = text_img(spec.get('esito', '4 LUCI: FUSIONE'), FX, 40, BLK, box=GRN, pad=(20, 8)); ov.alpha_composite(t_, (int(px - t_.width / 2), int(cy + R * 3.7)))
+        sx0 = cx + 90
+        d.text((sx0, cy - 130), 'STEREOPSI', font=font(FX, 34), fill=SKY)
+        sv = spec.get('stereo', ['200"', '60"'])
+        d.text((sx0, cy - 80), sv[0], font=font(FX, 80), fill=GREY if lt > 1.6 else WHITE)
+        if lt > 1.6:
+            ap = ease((lt - 1.6) / 0.4)
+            d.line([(sx0, cy + 50), (sx0 + 100 * ap, cy + 50)], fill=GRN, width=8)
+            if ap >= 1: d.polygon([(sx0 + 126, cy + 50), (sx0 + 100, cy + 36), (sx0 + 100, cy + 64)], fill=GRN)
+            d.text((sx0 + 150, cy + 10), sv[1], font=font(FX, 80), fill=GRN + (int(255 * ap),))
+            d.text((sx0, cy + 110), 'con correzione piena', font=font(FB, 28), fill=GREY)
+    elif kind == 'prisma':
+        # effetto prismatico in lettura (Prentice): lente OD e OS, punto di lettura 10 mm sotto il centro ottico
+        vals = spec.get('valori', [['OD', '−0,50', '0,5 Δ'], ['OS', '−3,50', '3,5 Δ']])
+        LW, LH = 250, 190; ly = cy - LH // 2 - 30
+        for i, (occ_, pw, pr) in enumerate(vals):
+            lx = cx - 300 + i * 340
+            pp = ease((lt - 0.15 * i) / 0.6)
+            _line(d, _arc(lx + LW / 2, ly + LH / 2, LW / 2, LH / 2, 0, 360), pp, WHITE, 7)
+            d.text((lx + LW / 2 - 24, ly - 48), occ_, font=font(FX, 36), fill=SKY)
+            d.text((lx + LW / 2 - font(FX, 40).getlength(pw) / 2, ly + 22), pw, font=font(FX, 40), fill=WHITE)
+            d.line([(lx + LW / 2 - 14, ly + LH / 2), (lx + LW / 2 + 14, ly + LH / 2)], fill=GREY, width=4)
+            d.line([(lx + LW / 2, ly + LH / 2 - 14), (lx + LW / 2, ly + LH / 2 + 14)], fill=GREY, width=4)
+            dp = ease((lt - 0.7) / 0.5)
+            if dp > 0:
+                dy_ = ly + LH / 2 + 60 * dp
+                d.ellipse([lx + LW / 2 - 13, dy_ - 13, lx + LW / 2 + 13, dy_ + 13], fill=(255, 214, 102))
+            tp = ease((lt - 1.3 - 0.3 * i) / 0.4)
+            if tp > 0:
+                fpr = font(FX, 48); d.text((lx + LW / 2 - fpr.getlength(pr) / 2, ly + LH + 16), pr, font=fpr, fill=(RED if i else GRN) + (int(255 * tp),))
+        if lt > 0.9: d.text((cx - 300, ly + LH / 2 + 70), '10 mm sotto', font=font(FB, 26), fill=(255, 214, 102))
+        if lt > 2.1:
+            t_ = text_img(spec.get('esito', 'DIFFERENZA: 3 Δ VERTICALI'), FX, 42, WHITE, box=RED, pad=(22, 8))
+            ov.alpha_composite(t_, (int(cx - t_.width / 2), int(ly + LH + 90)))
+    elif kind == 'cronometro':
+        R = min(h * 0.34, 140); ccx = cx - 170
+        d.ellipse([ccx - R, cy - R, ccx + R, cy + R], outline=WHITE, width=8)
+        d.rectangle([ccx - 18, cy - R - 34, ccx + 18, cy - R - 8], fill=WHITE)
+        fp_ = min(1, max(0, (lt - 0.3) / 2.4))
+        if fp_ > 0: d.pieslice([ccx - R + 16, cy - R + 16, ccx + R - 16, cy + R - 16], -90, -90 + 360 * fp_, fill=SKY + (200,))
+        mm = int(round(spec.get('minuti', 20) * fp_)); txt = f"{mm}'"
+        f = font(FX, 64); d.text((ccx - f.getlength(txt) / 2, cy - 40), txt, font=f, fill=WHITE)
+        for i, it_ in enumerate(spec.get('voci', ['cammina', 'scale', 'lettura'])):
+            ip = ease((lt - 0.5 - 0.6 * i) / 0.35)
+            if ip <= 0: continue
+            yy = cy - 110 + i * 85; xx = ccx + R + 60 + int(-60 * (1 - ip))
+            d.rounded_rectangle([xx, yy, xx + 46, yy + 46], 10, outline=GRN, width=6)
+            _line(d, [(xx + 9, yy + 24), (xx + 20, yy + 35), (xx + 38, yy + 11)], ease((lt - 0.8 - 0.6 * i) / 0.3), GRN, 7)
+            d.text((xx + 66, yy - 4), it_, font=font(FX, 44), fill=WHITE)
     if lab and lt > 0.8:
         im = text_img(lab, FB, 38, SKYL, align='center', maxw=860)
         ov.alpha_composite(im, (cx - im.width // 2, y + h - im.height - 18))
@@ -770,6 +829,9 @@ def draw_subs(fr, t, end):
         ov = Image.new('RGBA', (W, H), NONE); ov.alpha_composite(bb, ((W - bb.width) // 2, SUB_Y - 20 + (120 - bb.height) // 2))
     fr.alpha_composite(ov)
 
+_ef = S.get('etichetta_fissa')
+ETI = text_img(_ef['testo'], FX, 30, BLK, box=(255, 214, 102), pad=(20, 8)) if _ef else None
+ETI_DA = _ef.get('da', 3) if _ef else 0
 def render(t):
     end = next((s for s in specials if s[0] == 'end' and s[1] <= t < s[2]), None)
     sol = next((s for s in solids if s[0] <= t < s[1]), None)
@@ -797,6 +859,10 @@ def render(t):
     draw_subs(fr, t, bool(end))
     if not end:
         fr.alpha_composite(logo_w, (80, 150))
+        if ETI and t >= ETI_DA:
+            ea = ease((t - ETI_DA) / 0.4); im_ = ETI if ea >= 1 else ETI.copy()
+            if ea < 1: im_.putalpha(im_.getchannel('A').point(lambda v: int(v * ea)))
+            fr.alpha_composite(im_, (W - 60 - ETI.width, 150 + (60 - ETI.height) // 2))
         ImageDraw.Draw(fr).rectangle([0, 0, int(W * t / TOTAL), 10], fill=WHITE if sol and sol[2] == SKY else SKY)
     for s0, du, amp in fx['shake']:
         if s0 <= t < s0 + du:
