@@ -1,0 +1,27 @@
+name: Annunci della settimana (storie del martedì)
+
+on:
+  schedule:
+    - cron: "7 5 * * 2"     # ogni martedì alle 5:07 UTC (6:07 in Italia d'inverno)
+  workflow_dispatch: {}     # pulsante "Run workflow" per lanciarlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  settimana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scegli i 5 annunci della settimana
+        run: python lavoro/settimana.py
+      - name: Salva il file
+        run: |
+          git config user.name "offerte-bot"
+          git config user.email "offerte-bot@users.noreply.github.com"
+          git add lavoro/settimana.json
+          git diff --cached --quiet || git commit -m "Annunci della settimana $(date -u +%Y-%m-%d)"
+          git push
