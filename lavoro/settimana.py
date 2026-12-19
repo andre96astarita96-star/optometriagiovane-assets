@@ -150,8 +150,19 @@ def centri_ottici():
     return res
 
 
+def in_attesa():
+    """Numero di annunci dei centri ottici in attesa di approvazione (solo il conteggio)."""
+    try:
+        d = get(SITO + "/wp-json/og/v1/annunci-in-attesa")
+        return int(d.get("in_attesa", 0)), d.get("piu_vecchio") or ""
+    except Exception as e:  # noqa: BLE001
+        print("conteggio annunci in attesa non disponibile", e)
+        return None, ""
+
+
 def main():
     ora = dt.datetime.now(dt.timezone.utc)
+    attesa, attesa_dal = in_attesa()
     visti, cand = set(), []
     for j in centri_ottici() + careerjet():
         t = f"{j.get('title', '')} {j.get('desc', '')}"
@@ -204,6 +215,8 @@ def main():
     risultato = {
         "generato": ora.isoformat(timespec="seconds"),
         "candidati": len(cand),
+        "in_attesa_di_approvazione": attesa,
+        "in_attesa_dal": attesa_dal,
         "annunci": [{
             "titolo": re.sub(r"\s+", " ", j.get("title", "")).strip(),
             "azienda": j.get("company", ""),
