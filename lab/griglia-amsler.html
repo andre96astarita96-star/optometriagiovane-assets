@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 .og-ptitle{display:none!important}
-#oga{--az:#1a9ad6;--az2:#e6f4fb;--ink:#0f1214;--mut:#5b6670;--line:#d9e2e8;--red:#d93025;color:var(--ink);background:#fff;font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+#oga{--az:#1a9ad6;--az2:#e6f4fb;--ink:#0f1214;--mut:#5b6670;--line:#d9e2e8;color:var(--ink);background:#fff;font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
 #oga *{box-sizing:border-box;min-width:0}
 #oga .w{max-width:1100px;margin:0 auto;padding:0 18px}
 #oga header{background:#0f1214;color:#fff;padding:34px 0 30px}
@@ -11,195 +11,42 @@
 #oga h1{font-size:clamp(28px,4.4vw,46px);line-height:1.06;margin:18px 0 10px;font-weight:800;color:#fff}
 #oga header p{margin:0;color:#c9d4db;max-width:64ch}
 #oga .in{padding:26px 0 8px}
-#oga .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:760px){#oga .grid{grid-template-columns:minmax(0,1fr)}}
-#oga .card{border:1px solid var(--line);border-radius:14px;padding:18px}
-#oga .card h2{margin:0 0 10px;font-size:18px}
-#oga .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-#oga .seg{display:inline-flex;border:1.5px solid var(--az);border-radius:10px;overflow:hidden}
-#oga .seg button{font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:0 14px;border:0;background:#fff;color:var(--az);cursor:pointer;text-transform:none}
-#oga .seg button[aria-pressed="true"]{background:var(--az);color:#fff}
-#oga .btn{font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--az);background:transparent;color:var(--az);cursor:pointer;text-transform:none}
-#oga .btn:hover{background:var(--az2)}
-#oga button:focus-visible,#oga input:focus-visible{outline:3px solid var(--az);outline-offset:2px}
-#oga label.lb{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10px 0 4px}
-#oga input[type=range]{width:100%;accent-color:var(--az)}
-#oga .cal{display:flex;justify-content:center;padding:14px 0 6px}
-#oga .cc{border:2px dashed var(--az);border-radius:10px;background:var(--az2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--az);text-align:center;padding:6px}
-#oga .hint{font-size:14px;color:var(--mut);margin:8px 0 0}
-#oga .dist{display:flex;gap:10px;align-items:center;background:var(--az2);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px}
-#oga .dist b{font-size:20px;color:var(--az)}
-#oga .stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0 4px}
-#oga .gw{position:relative;background:#fff;border-radius:6px;touch-action:manipulation}
-#oga .gw canvas{display:block;cursor:crosshair;border-radius:4px}
-#oga .gw:fullscreen{display:flex;align-items:center;justify-content:center;background:#000}
-#oga .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-#oga .q{display:grid;gap:8px}
-#oga .q label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-#oga .q input{width:20px;height:20px;margin-top:2px;accent-color:var(--az);flex:none}
+#oga .lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){#oga .lay{grid-template-columns:minmax(0,1fr)}}
+#oga .amsler{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;position:relative;background-color:#000;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:5% 5%;border:1px solid #fff;outline:1px solid #000}
+#oga .amsler:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+#oga h2{margin:0 0 10px;font-size:20px}
+#oga ol{margin:0 0 16px;padding-inline-start:22px}
+#oga ol li{margin:6px 0;font-size:16px}
+#oga .how{font-size:15px;color:var(--mut);margin:0 0 14px}
+#oga .alert{border-left:4px solid var(--az);background:var(--az2);border-radius:0 10px 10px 0;padding:14px 16px;font-size:16px}
 #oga .out{padding:18px 0 10px}
-#oga .res{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-#oga .top{background:var(--az);color:#fff;padding:12px 18px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#oga .big{font-size:clamp(20px,2.6vw,26px);font-weight:800;padding:16px 18px 4px;letter-spacing:-.01em}
-#oga .sm{padding:0 18px 12px;color:var(--mut);font-size:14px;margin:0}
-#oga .res ul{margin:0;padding:12px 18px 14px 38px;border-top:1px solid var(--line);font-size:14px}
-#oga .res li{margin:3px 0}
-#oga .flag{margin:0 18px 16px;font-size:15px;border-left:4px solid var(--az);padding:10px 12px;background:var(--az2);border-radius:0 8px 8px 0}
-#oga .flag.u{border-color:var(--red);background:#fdecea}
-#oga .flag.p{border-color:#e8a317;background:#fff6e0}
-#oga .learn{padding:26px 0 40px}
-#oga .learn .grid{align-items:start}
-#oga .box{border:1px solid var(--line);border-radius:14px;padding:20px}
-#oga h3{margin:0 0 10px;font-size:20px}
-#oga .box li,#oga .box p{font-size:15px}
-#oga .box ol,#oga .box ul{padding-inline-start:20px;margin:8px 0}
-#oga .box a{color:var(--az);font-weight:700}
-#oga footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mut)}
+#oga footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mut);margin-top:24px}
 </style>
 <div id="oga">
 <header><div class="w">
   <a class="brand" href="/laboratorio-virtuale/"><i></i>Optometria Giovane · Laboratorio Virtuale</a>
   <h1>Griglia di Amsler</h1>
-  <p>La griglia di Amsler sullo schermo, alla dimensione giusta: tara lo schermo, fai il test un occhio alla volta, segna le zone alterate toccando i quadretti e ottieni il riepilogo con l'indicazione per l'invio all'oculista.</p>
+  <p>Il test rapido per la visione centrale, da fare un occhio alla volta.</p>
 </div></header>
-
-<section class="in"><div class="w"><div class="grid">
-  <div class="card">
-    <h2>1. Tara lo schermo</h2>
-    <p class="hint" style="margin-top:0">Appoggia una carta di credito (o una tessera sanitaria) sul riquadro e muovi il cursore finché i bordi coincidono. Così la griglia misura davvero 10 cm.</p>
-    <div class="cal"><div class="cc" id="a-cc">Carta di credito<br>85,6 × 54 mm</div></div>
-    <label class="lb" for="a-sz">Dimensione del riquadro</label>
-    <input id="a-sz" type="range" min="2" max="9" step="0.01">
-    <div class="dist">Tieni la griglia a <b id="a-d">33 cm</b><span id="a-dn" style="font-size:13px;color:var(--mut)"></span></div>
+<section class="in"><div class="w"><div class="lay">
+  <div class="amsler" role="img" aria-label="Griglia di Amsler: reticolo bianco su fondo nero con un punto centrale"></div>
+  <div>
+    <p class="how">Tieni lo schermo a circa 30–33 cm, con gli occhiali da vicino se li usi. Copri un occhio con il palmo e guarda solo il punto centrale. Poi ripeti con l'altro occhio.</p>
+    <h2>Mentre guardi il punto centrale</h2>
+    <ol>
+      <li>Vedi il punto centrale?</li>
+      <li>Vedi tutti e quattro gli angoli della griglia?</li>
+      <li>Le linee sono tutte dritte e parallele?</li>
+      <li>I quadretti sono tutti uguali?</li>
+      <li>Ci sono zone sfocate, grigie o mancanti?</li>
+    </ol>
+    <p class="alert"><strong>Se noti qualcosa di distorto</strong> (linee storte o ondulate, quadretti diversi, zone sfocate o mancanti), vai dall'oculista.</p>
   </div>
-  <div class="card">
-    <h2>2. Imposta il test</h2>
-    <label class="lb">Occhio esaminato (l'altro va coperto con il palmo)</label>
-    <div class="seg" role="group" aria-label="Occhio"><button type="button" data-eye="OD" aria-pressed="true">OD</button><button type="button" data-eye="OS" aria-pressed="false">OS</button></div>
-    <label class="lb">Tipo di griglia</label>
-    <div class="seg" role="group" aria-label="Tipo di griglia"><button type="button" data-chart="1" aria-pressed="true">Bianca su nero (Carta 1)</button><button type="button" data-chart="0" aria-pressed="false">Nera su bianco</button></div>
-    <p class="hint">Con la correzione per vicino, buona luce uniforme e non subito dopo lampada a fessura o oftalmoscopio. Il cliente guarda solo il punto centrale.</p>
-  </div>
+</div></div></section>
+<section class="out"><div class="w"></div></section>
+<footer><div class="w">Strumento di Optometria Giovane, a cura di Andrea Astarita. Non sostituisce la visita oculistica.</div></footer>
 </div>
-
-<div class="stage">
-  <div class="gw" id="a-gw"><canvas id="a-cv" aria-label="Griglia di Amsler: tocca un quadretto per segnarlo"></canvas></div>
-  <div class="bar">
-    <button class="btn" type="button" id="a-fs">Schermo intero</button>
-    <button class="btn" type="button" id="a-clr">Cancella i segni di questo occhio</button>
-    <button class="btn" type="button" id="a-rs">Ricomincia da capo</button>
-  </div>
-  <p class="hint" style="text-align:center;max-width:60ch">Tocca o clicca i quadretti dove il cliente vede linee storte, quadretti diversi, zone sfocate o mancanti. Toccali di nuovo per togliere il segno.</p>
-</div>
-
-<div class="grid">
-  <div class="card">
-    <h2>3. Le domande, sempre in quest'ordine</h2>
-    <div class="q" id="a-q">
-      <label><input type="checkbox" data-k="c">Vede il punto centrale?</label>
-      <label><input type="checkbox" data-k="a">Vede tutti e quattro gli angoli, guardando il centro?</label>
-      <label><input type="checkbox" data-k="l">Le linee sono tutte dritte e parallele?</label>
-      <label><input type="checkbox" data-k="s">I quadretti sono tutti uguali?</label>
-      <label><input type="checkbox" data-k="z">Nessuna zona sfocata, grigia o mancante?</label>
-    </div>
-    <p class="hint">Spunta solo le risposte "sì". Le domande si salvano separatamente per OD e OS.</p>
-  </div>
-  <div class="card">
-    <h2>4. Da quanto c'è il disturbo?</h2>
-    <p class="hint" style="margin-top:0">Serve solo se hai trovato qualcosa.</p>
-    <div class="seg" role="group" aria-label="Comparsa" style="flex-wrap:wrap"><button type="button" data-on="new" aria-pressed="false">Comparso da poco</button><button type="button" data-on="known" aria-pressed="false">Già noto e stabile</button><button type="button" data-on="unk" aria-pressed="true">Non so</button></div>
-    <p class="hint">Un'alterazione già nota va confrontata con la griglia precedente, conservata in scheda.</p>
-  </div>
-</div>
-</div></section>
-
-<section class="out"><div class="w"><div class="grid" id="a-out"></div></div></section>
-
-<section class="learn"><div class="w"><div class="grid">
-  <div class="box"><h3>Come si esegue</h3><ol>
-    <li>Correzione per vicino, luce uniforme, niente riflessi sullo schermo.</li>
-    <li>Griglia a circa 30–33 cm (lo strumento ti dice la distanza esatta in base alla taratura).</li>
-    <li>Un occhio alla volta, coprendo l'altro con il palmo senza premere.</li>
-    <li>Il cliente fissa solo il punto centrale e risponde alle domande.</li>
-    <li>Segna le zone alterate, annota data, occhio e correzione, e conserva il risultato in scheda.</li>
-  </ol>
-  <p>A 33 cm ogni quadretto da 5 mm corrisponde a circa 1° e la griglia copre i 20° centrali del campo visivo.</p></div>
-  <div class="box"><h3>Come leggere il risultato</h3><ul>
-    <li><b>Linee ondulate o piegate</b> (metamorfopsia): il segno tipico di un'alterazione maculare.</li>
-    <li><b>Zona sfocata o mancante</b> (scotoma): a volte il cliente se ne accorge solo se glielo chiedi.</li>
-    <li><b>Angoli non visibili</b>: il problema potrebbe non essere maculare, va valutato il campo visivo.</li>
-    <li><b>Griglia normale</b>: non esclude una patologia maculare. Il test perde circa un caso su tre di DMLE neovascolare.</li>
-  </ul>
-  <p>Approfondisci procedura, studi e criteri di invio nella guida <a href="/griglia-di-amsler/">Griglia di Amsler: come usarla in centro ottico e quando inviare all'oculista</a>.</p></div>
-</div>
-<footer><div class="w" style="padding:0">Strumento didattico e di screening di Optometria Giovane, a cura di Andrea Astarita. Non sostituisce la visita oculistica: la valutazione clinica resta dell'oculista. La dimensione sullo schermo dipende dalla taratura.</div></footer>
-</div></section>
-</div>
-<script>
-{
-const $=id=>document.getElementById('a-'+id);
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const N=20, CARD=85.6, CARDH=53.98;
-let pxmm=LS.get('og_amsler_pxmm',3.78), eye='OD', chart=1, onset='unk';
-const st={OD:{m:new Set(),q:{}},OS:{m:new Set(),q:{}}};
-const cv=$('cv'), ctx=cv.getContext('2d'), gw=$('gw');
-let side=0;
-function sizeCal(){const cc=$('cc');cc.style.width=(CARD*pxmm)+'px';cc.style.height=(CARDH*pxmm)+'px';$('sz').value=pxmm;}
-function draw(){
-  const avail=Math.min(gw.parentElement.clientWidth-4, document.fullscreenElement?Math.min(innerWidth,innerHeight)-20:9999);
-  const want=100*pxmm; side=Math.max(200,Math.min(want,avail));
-  const mm=side/pxmm, d=Math.round(33*mm/100);
-  $('d').textContent=d+' cm'; $('dn').textContent=mm<99?' · lo schermo è piccolo: la griglia misura '+Math.round(mm)+' mm invece di 100, quindi va tenuta più vicina':'';
-  const dpr=window.devicePixelRatio||1; cv.width=Math.round(side*dpr); cv.height=Math.round(side*dpr); cv.style.width=side+'px'; cv.style.height=side+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const bg=chart?'#000':'#fff', fg=chart?'#fff':'#000', c=side/N;
-  ctx.fillStyle=bg; ctx.fillRect(0,0,side,side);
-  ctx.fillStyle='rgba(217,48,37,.55)';
-  st[eye].m.forEach(k=>{const x=k%N,y=Math.floor(k/N);ctx.fillRect(x*c,y*c,c,c)});
-  ctx.strokeStyle=fg; ctx.lineWidth=Math.max(1,side/400);
-  ctx.beginPath(); for(let i=0;i<=N;i++){const p=Math.round(i*c)+.5;ctx.moveTo(p,0);ctx.lineTo(p,side);ctx.moveTo(0,p);ctx.lineTo(side,p)} ctx.stroke();
-  ctx.fillStyle=chart?'#fff':'#000'; ctx.beginPath(); ctx.arc(side/2,side/2,Math.max(4,c*.22),0,Math.PI*2); ctx.fill();
-  ctx.font='700 '+Math.max(11,c*.45)+'px "Plus Jakarta Sans",sans-serif'; ctx.fillStyle=chart?'rgba(255,255,255,.7)':'rgba(0,0,0,.6)'; ctx.fillText(eye,6,Math.max(14,c*.6));
-}
-function hit(ev){const r=cv.getBoundingClientRect();const x=Math.floor((ev.clientX-r.left)/r.width*N),y=Math.floor((ev.clientY-r.top)/r.height*N);if(x<0||y<0||x>=N||y>=N)return;const k=y*N+x,m=st[eye].m;m.has(k)?m.delete(k):m.add(k);draw();render();}
-cv.addEventListener('click',hit);
-function syncQ(){document.querySelectorAll('#a-q input').forEach(i=>{i.checked=!!st[eye].q[i.dataset.k]})}
-document.querySelectorAll('#a-q input').forEach(i=>i.addEventListener('change',()=>{st[eye].q[i.dataset.k]=i.checked;render()}));
-function press(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===val)))}
-document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{eye=b.dataset.eye;press('[data-eye]','eye',eye);syncQ();draw();}));
-document.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{chart=+b.dataset.chart;press('[data-chart]','chart',b.dataset.chart);draw();}));
-document.querySelectorAll('[data-on]').forEach(b=>b.addEventListener('click',()=>{onset=b.dataset.on;press('[data-on]','on',onset);render();}));
-$('sz').addEventListener('input',e=>{pxmm=+e.target.value;LS.set('og_amsler_pxmm',pxmm);sizeCal();draw();});
-$('clr').addEventListener('click',()=>{st[eye].m.clear();draw();render();});
-$('rs').addEventListener('click',()=>{['OD','OS'].forEach(e=>{st[e].m.clear();st[e].q={}});onset='unk';press('[data-on]','on','unk');eye='OD';press('[data-eye]','eye','OD');syncQ();draw();render();});
-$('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():gw.requestFullscreen()}catch(e){}});
-document.addEventListener('fullscreenchange',draw); window.addEventListener('resize',draw);
-const QL={c:'non vede il punto centrale',a:'non vede tutti e quattro gli angoli',l:'vede linee storte o non parallele',s:'vede quadretti di dimensioni diverse',z:'vede zone sfocate, grigie o mancanti'};
-function quads(m){const q={};m.forEach(k=>{const x=k%N,y=Math.floor(k/N);const v=y<N/2?'in alto':'in basso',h=x<N/2?'a sinistra':'a destra';q[v+' '+h]=1});return Object.keys(q)}
-function ecc(m){let e=0;m.forEach(k=>{const x=k%N+.5-N/2,y=Math.floor(k/N)+.5-N/2;e=Math.max(e,Math.hypot(x,y))});return e}
-function card(e){
-  const s=st[e], m=s.m, answered=Object.keys(s.q).length>0;
-  const no=Object.keys(QL).filter(k=>answered&&!s.q[k]);
-  const head='<div class="res"><div class="top"><span>'+e+'</span><span>Griglia di Amsler</span></div>';
-  if(!answered&&m.size===0)return head+'<p class="big">Da eseguire</p><p class="sm">Seleziona '+e+', fai il test e rispondi alle domande.</p></div>';
-  const alt=m.size>0||no.some(k=>k!=='a'), angoli=answered&&!s.q.a;
-  let items=[];
-  if(m.size){const cen=m.has(9*N+9)||m.has(9*N+10)||m.has(10*N+9)||m.has(10*N+10);items.push(m.size+' quadretti segnati, '+quads(m).join(', ')+' (come li vede il cliente)');items.push(cen?'Coinvolta la zona di fissazione':'Fino a circa '+Math.ceil(ecc(m))+'° dal punto di fissazione');}
-  no.forEach(k=>items.push('Il cliente '+QL[k]));
-  let big,flag,cls;
-  if(!alt&&!angoli){big='Nessuna alterazione riferita';cls='';flag='Nessun invio per questo test. Ricorda i controlli oculistici periodici: un Amsler normale non esclude una patologia maculare.';}
-  else if(alt){
-    if(onset==='known'){big='Alterazione già nota';cls='p';flag='Confronta con la griglia precedente in scheda: se è cambiata, invio urgente all\'oculista.';}
-    else{big='Alterazione da approfondire';cls='u';flag='Invio urgente: il cliente va visto dall\'oculista il prima possibile, con una lettera che descriva il reperto (data, occhio, correzione usata e griglia segnata).'+(onset==='unk'?' Se non sai da quanto c\'è, considerala di nuova comparsa.':'');}
-    if(angoli)flag+=' In più non vede gli angoli: segnala anche la necessità di valutare il campo visivo.';
-  } else {big='Angoli non visibili';cls='p';flag='Il problema potrebbe non essere maculare: invio all\'oculista per la valutazione del campo visivo.';}
-  return head+'<p class="big">'+big+'</p>'+(items.length?'<ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'')+'<p class="flag '+cls+'">'+flag+'</p></div>';
-}
-function render(){$('out').innerHTML=card('OD')+card('OS')}
-sizeCal(); draw(); render();
-}
-</script>
-
 <script>
 /* Regalo (griglia stampabile) + corso: usa il modulo newsletter del Laboratorio, se il riquadro standard non c'è */
 window.addEventListener('load',function(){setTimeout(function(){
