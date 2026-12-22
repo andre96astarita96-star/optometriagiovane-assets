@@ -199,4 +199,24 @@ function render(){$('out').innerHTML=card('OD')+card('OS')}
 sizeCal(); draw(); render();
 }
 </script>
+
+<script>
+/* Regalo (griglia stampabile) + corso: usa il modulo newsletter del Laboratorio, se il riquadro standard non c'è */
+window.addEventListener('load',function(){setTimeout(function(){
+  if(document.querySelector('.oglab2'))return;
+  var sec=document.querySelector('#oga section.out .w'), form=document.getElementById('oglab-gift-form'); if(!sec)return;
+  function ev(n,p){window.dataLayer=window.dataLayer||[];p=p||{};p.event=n;p.tool='griglia-amsler';window.dataLayer.push(p)}
+  function isSub(){if(document.cookie.indexOf('og_lab=1')>-1)return true;try{return localStorage.getItem('og_lab')==='1'}catch(e){return false}}
+  var crs='https://www.optometriagiovane.it/courses/masterclass-lampada-a-fessura/?utm_source=laboratorio&utm_medium=box&utm_campaign=griglia-amsler';
+  var box=document.createElement('div');box.className='oglab2';
+  box.innerHTML='<div class="c gift"><p class="k">Regalo gratuito</p><h3>La griglia di Amsler da stampare</h3><p class="gd">Formato A4 alla misura giusta, con le istruzioni per il cliente sul retro e lo spazio per data e occhio: da usare in centro ottico o da consegnare ai clienti a rischio. Iscriviti alla newsletter di Optometria Giovane e scaricala subito: ogni settimana un approfondimento clinico, da collega a collega.</p><div class="slot"></div><div class="dl"><a class="btn" target="_blank" rel="noopener" data-ev="lab_regalo_download" href="https://www.optometriagiovane.it/wp-content/uploads/2026/12/griglia-di-amsler-stampabile-optometria-giovane.pdf">Scarica il PDF</a></div></div>'+
+   '<div class="c crs"><p class="k">Per migliorare in questo</p><h4>Vuoi riconoscere con sicurezza i segnali da inviare all\u2019oculista?</h4><p><strong>Masterclass | Lampada a fessura</strong> <span>Accesso a vita: lo segui quando vuoi.</span></p><a class="btn" data-ev="lab_corso_click" href="'+crs+'">Scopri il corso</a></div>';
+  box.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)ev(a.getAttribute('data-ev'))});
+  sec.appendChild(box); var slot=box.querySelector('.slot');
+  function place(){if(isSub()){box.classList.add('ok');if(form)form.style.display='none';return}if(form&&form.parentNode!==slot){slot.appendChild(form);form.hidden=false;form.style.display='block'}}
+  place();
+  if(form)new MutationObserver(function(){if(form.querySelector('.sib-alert-message-success')){box.classList.add('ok')}}).observe(form,{childList:true,subtree:true,attributes:true});
+  var pop=document.getElementById('oglab-pop'); if(pop)new MutationObserver(function(){if(pop.hidden)setTimeout(place,300)}).observe(pop,{attributes:true,attributeFilter:['hidden']});
+},400)});
+</script>
 <!-- /wp:html -->
