@@ -1,0 +1,1 @@
+ {const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.38,W/2,H/2,Math.max(W,H)*0.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.92)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);}

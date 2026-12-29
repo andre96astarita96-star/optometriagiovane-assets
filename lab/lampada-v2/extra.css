@@ -1,0 +1,14 @@
+<style>
+#ogsl .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;align-items:stretch}
+@media(max-width:700px){#ogsl .duo{grid-template-columns:minmax(0,1fr)}}
+#ogsl .pane{margin:0;background:#07090b;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(15,18,20,.18)}
+#ogsl .pane figcaption{color:#c9d4db;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 4px}
+#ogsl .pane canvas{border-radius:12px;flex:1;object-fit:contain}
+#ogsl #sl-svg{display:block;width:100%;height:auto}
+#ogsl #sl-svg .lbl{fill:#8b98a3;font:600 11px "Plus Jakarta Sans",system-ui,sans-serif}
+#ogsl #sl-svg .lbl.az{fill:#7cc4ea}
+#ogsl #sl-svg .ang{fill:#7cc4ea;font:800 15px "Plus Jakarta Sans",system-ui,sans-serif}
+#ogsl #sl-svg .mag{fill:#fff;font:800 11px "Plus Jakarta Sans",system-ui,sans-serif}
+#ogsl #sl-illum{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#ogsl #sl-beam,#ogsl #sl-beam-soft,#ogsl #sl-spot,#ogsl #sl-joy{transition:all .3s ease}
+</style>

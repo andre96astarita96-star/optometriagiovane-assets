@@ -1,0 +1,67 @@
+  <div class="stage">
+   <div class="duo">
+    <figure class="pane inst"><figcaption>La lampada vista dall'alto</figcaption>
+     <svg id="sl-svg" viewBox="0 0 400 470" role="img" aria-label="Lampada a fessura vista dall'alto: microscopio, braccio di illuminazione e paziente">
+      <defs>
+       <radialGradient id="slbg" cx="50%" cy="20%" r="85%"><stop offset="0" stop-color="#1b232b"/><stop offset="1" stop-color="#07090b"/></radialGradient>
+       <linearGradient id="slmet" x1="0" x2="1"><stop offset="0" stop-color="#3a444d"/><stop offset=".5" stop-color="#9aa7b2"/><stop offset="1" stop-color="#3a444d"/></linearGradient>
+       <linearGradient id="slmet2" x1="0" x2="1"><stop offset="0" stop-color="#2b333a"/><stop offset=".5" stop-color="#6f7c87"/><stop offset="1" stop-color="#2b333a"/></linearGradient>
+       <linearGradient id="slskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b394"/><stop offset="1" stop-color="#c58d6e"/></linearGradient>
+       <radialGradient id="sllamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffd977"/><stop offset="1" stop-color="#ffd977" stop-opacity="0"/></radialGradient>
+       <filter id="slblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+       <filter id="slglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <rect width="400" height="470" rx="16" fill="url(#slbg)"/>
+      <!-- mentoniera e paziente -->
+      <rect x="110" y="18" width="10" height="118" rx="5" fill="url(#slmet2)"/><rect x="330" y="18" width="10" height="118" rx="5" fill="url(#slmet2)"/>
+      <rect x="110" y="22" width="230" height="8" rx="4" fill="#59646e"/>
+      <ellipse cx="228" cy="70" rx="86" ry="62" fill="url(#slskin)"/>
+      <path d="M228 120 q-9 12 0 22 q9-10 0-22z" fill="#c08467"/>
+      <ellipse cx="200" cy="100" rx="17" ry="8" fill="#f4ede6"/><circle id="sl-svg-iris" cx="200" cy="100" r="6" fill="#6e4a2a"/><circle cx="200" cy="100" r="2.6" fill="#050505"/>
+      <ellipse cx="256" cy="100" rx="17" ry="8" fill="#f4ede6"/><circle cx="256" cy="100" r="6" fill="#6e4a2a"/><circle cx="256" cy="100" r="2.6" fill="#050505"/>
+      <text x="228" y="36" text-anchor="middle" class="lbl">Paziente</text>
+      <text x="200" y="128" text-anchor="middle" class="lbl az">OD</text>
+      <!-- fascio -->
+      <polygon id="sl-beam-soft" points="" filter="url(#slblur)"/>
+      <polygon id="sl-beam" points=""/>
+      <ellipse id="sl-spot" cx="200" cy="100" rx="3" ry="3" filter="url(#slglow)"/>
+      <!-- arco angolo -->
+      <path id="sl-arc" d="" fill="none" stroke="#1a9ad6" stroke-width="2" stroke-dasharray="4 4"/>
+      <text id="sl-arct" x="200" y="300" text-anchor="middle" class="ang">45°</text>
+      <!-- braccio illuminazione (ruota attorno al pivot 200,330) -->
+      <g id="sl-illum" style="transform-origin:200px 330px">
+       <rect x="191" y="170" width="18" height="160" rx="6" fill="url(#slmet2)" stroke="#11161a"/>
+       <rect x="184" y="160" width="32" height="22" rx="5" fill="#252d34" stroke="#59646e"/>
+       <rect x="190" y="166" width="20" height="8" rx="2" fill="#0f1214"/>
+       <rect id="sl-filt" x="186" y="186" width="28" height="9" rx="3" fill="#fffbe6"/>
+       <rect id="sl-dif-i" x="183" y="150" width="34" height="6" rx="3" fill="#dfe7ee" opacity=".0"/>
+       <circle cx="200" cy="330" r="24" fill="#20272e" stroke="#59646e" stroke-width="2"/>
+       <circle id="sl-lampglow" cx="200" cy="330" r="34" fill="url(#sllamp)" opacity=".7"/>
+       <circle cx="200" cy="330" r="9" fill="#fff3c4"/>
+      </g>
+      <!-- microscopio (fisso) -->
+      <g id="sl-micro">
+       <rect x="182" y="182" width="36" height="150" rx="10" fill="url(#slmet)" stroke="#11161a"/>
+       <circle cx="200" cy="186" r="15" fill="#1a2026" stroke="#9aa7b2" stroke-width="2"/><circle cx="200" cy="186" r="8" fill="#0b2b3d"/><circle cx="196" cy="182" r="2.5" fill="#7cc4ea" opacity=".8"/>
+       <circle cx="200" cy="255" r="16" fill="#252d34" stroke="#9aa7b2" stroke-width="2"/>
+       <text id="sl-magt" x="200" y="260" text-anchor="middle" class="mag">16x</text>
+       <rect x="160" y="330" width="80" height="38" rx="10" fill="url(#slmet2)" stroke="#11161a"/>
+       <rect x="166" y="364" width="22" height="26" rx="6" fill="#151a1f" stroke="#59646e"/><rect x="212" y="364" width="22" height="26" rx="6" fill="#151a1f" stroke="#59646e"/>
+      </g>
+      <!-- base e joystick -->
+      <rect x="70" y="404" width="260" height="52" rx="14" fill="#151a1f" stroke="#2b333a"/>
+      <circle cx="300" cy="430" r="16" fill="#0f1214" stroke="#3a444d" stroke-width="2"/>
+      <circle id="sl-joy" cx="300" cy="430" r="8" fill="#1a9ad6"/>
+      <text x="300" y="463" text-anchor="middle" class="lbl">Joystick</text>
+      <text x="200" y="402" text-anchor="middle" class="lbl">Oculari</text>
+      <text id="sl-insti" x="98" y="436" class="lbl">Fessura</text>
+      <rect id="sl-slitic" x="98" y="440" width="4" height="10" rx="1" fill="#fffbe6"/>
+     </svg>
+    </figure>
+    <figure class="pane"><figcaption>Che cosa vedi nell'oculare</figcaption>
+     <canvas id="sl-cv" width="760" height="500" aria-label="Vista al biomicroscopio. Trascina per spostare la fessura."></canvas>
+    </figure>
+   </div>
+   <div class="ro"><span id="sl-ro"></span><span id="sl-vh"></span></div>
+   <div class="tbw"><b>Tecniche di illuminazione</b><div class="tb"></div></div>
+  </div>
