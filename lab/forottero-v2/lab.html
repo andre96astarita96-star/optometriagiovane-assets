@@ -1,0 +1,66 @@
+<style>
+#ogfr .lab2{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;padding:22px 0 8px;align-items:start}
+@media(max-width:960px){#ogfr .lab2{grid-template-columns:minmax(0,1fr)}#ogfr .chat{order:2}}
+#ogfr .stage2{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#eaf4f7 0%,#d9e7ec 100%);box-shadow:0 12px 34px rgba(15,18,20,.14)}
+#ogfr .stage2 svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#ogfr .stage2 .hot{cursor:pointer}
+#ogfr .stage2 .hot:hover{filter:brightness(1.06)}
+#ogfr .rot{transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-box:view-box}
+#ogfr .fade{transition:opacity .3s ease}
+#ogfr .hint2{position:absolute;left:14px;bottom:12px;font-size:12px;color:#3c4654;background:rgba(255,255,255,.75);padding:5px 11px;border-radius:99px;pointer-events:none}
+#ogfr .chat{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:min(780px,calc(100vh - 40px));min-height:560px;box-shadow:0 12px 34px rgba(15,18,20,.08)}
+#ogfr .cv-top{padding:12px 12px 10px;border-bottom:1px solid var(--line);background:#f7fafb}
+#ogfr .cv-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+#ogfr .cv-tabs button{font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-transform:none;min-height:0}
+#ogfr .cv-tabs button[aria-pressed=true]{background:#0f1214;color:#fff;border-color:#0f1214}
+#ogfr .cv-view{position:relative;height:190px;border-radius:14px;background:#0f1214;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#ogfr .cv-scr{background:#f6f6f2;width:86%;height:84%;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;position:relative}
+#ogfr .cv-scr .ln{font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.14em;color:#111;line-height:1.05;transition:filter .3s;white-space:nowrap}
+#ogfr .cv-duo{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
+#ogfr .cv-duo div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 22px Arial,sans-serif;color:#111;letter-spacing:.1em}
+#ogfr .cv-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:7px;font-weight:600}
+#ogfr .cv-cap b{color:var(--ink)}
+#ogfr .msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+#ogfr .m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.4}
+#ogfr .m.me{align-self:flex-end;background:#1a9ad6;color:#fff;border-bottom-right-radius:5px}
+#ogfr .m.pt{align-self:flex-start;background:#eef2f5;color:var(--ink);border-bottom-left-radius:5px}
+#ogfr .m.sys{align-self:center;background:transparent;color:var(--mut);font-size:12.5px;text-align:center;padding:2px 6px}
+#ogfr .m.pt.typing{color:var(--mut);font-style:italic}
+#ogfr .qs{border-top:1px solid var(--line);padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;background:#f7fafb;max-height:46%;overflow-y:auto}
+#ogfr .qs button{font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-transform:none;line-height:1.3;min-height:0}
+#ogfr .qs button:hover{border-color:var(--az);background:#f2f9fd}
+#ogfr .qs button.act{border-style:dashed;color:#0d6b98}
+#ogfr .qs .lb{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+#ogfr .ctl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:700px){#ogfr .ctl2{grid-template-columns:minmax(0,1fr)}}
+#ogfr .cc{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+#ogfr .cc.on{border-color:var(--az);box-shadow:0 0 0 3px var(--az2)}
+#ogfr .cc h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+#ogfr .cc h3 span{font-size:12px;color:var(--mut);font-weight:700}
+#ogfr .dl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:center;margin:5px 0}
+#ogfr .dl>span{font-size:13px;color:var(--mut);font-weight:700}
+#ogfr .dl div{display:flex;gap:5px;flex-wrap:wrap}
+#ogfr .kk{font:inherit;font-weight:800;font-size:14px;min-width:40px;min-height:38px;border-radius:10px;border:0;background:#edf1f4;color:var(--ink);cursor:pointer;padding:0 8px;text-transform:none}
+#ogfr .kk:hover{background:#dfe7ec}
+#ogfr .kk[aria-pressed=true]{background:var(--az);color:#fff}
+#ogfr .bino2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#ogfr .bino2>span{font-size:13px;color:var(--mut);font-weight:700}
+</style>
+<section><div class="w"><div class="lab2">
+ <div class="chat">
+  <div class="cv-top">
+   <div class="cv-tabs" role="group" aria-label="Test proiettato">
+    <button type="button" data-t="av" aria-pressed="true">Ottotipo</button><button type="button" data-t="duo" aria-pressed="false">Rosso-verde</button><button type="button" data-t="cl" aria-pressed="false">Quadrante</button><button type="button" data-t="jcc" aria-pressed="false">Cilindro crociato</button><button type="button" data-t="bal" aria-pressed="false">Bilanciamento</button>
+   </div>
+   <div class="cv-view" id="f-view" aria-label="Quello che vede il paziente"></div>
+   <div class="cv-cap"><span>Cosa vede il paziente</span><b id="f-cap">OO</b></div>
+  </div>
+  <div class="msgs" id="f-msgs" aria-live="polite"></div>
+  <div class="qs" id="f-qs"></div>
+ </div>
+ <div>
+  <div class="stage2"><svg id="f-svg" viewBox="0 0 1000 700" role="img" aria-label="Forottero visto dall'optometrista con il paziente dietro"></svg><div class="hint2">Clicca sulle ruote: parte alta o destra = +, parte bassa o sinistra = −</div></div>
+  <div class="bino2"><span>Occhi aperti</span><button class="kk" data-open="OD" type="button" aria-pressed="false">Solo OD</button><button class="kk" data-open="OS" type="button" aria-pressed="false">Solo OS</button><button class="kk" data-open="OO" type="button" aria-pressed="true">Entrambi</button></div>
+  <div class="ctl2" id="f-eyes"></div>
+ </div>
+</div></div></section>
