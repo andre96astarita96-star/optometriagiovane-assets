@@ -21,11 +21,11 @@ function jccBase(eye){return jccMode==='asse'?E[eye].a+45:E[eye].a}
 function resid(eye,extra,withJ){
  const t=P[eye],l=E[eye],rv=vec(t.s,t.c,t.a),lv=vec(l.s,l.c,l.a);
  let M=rv.M-lv.M-(extra||0),J0=rv.J0-lv.J0,J45=rv.J45-lv.J45;
- if(withJ&&l.jcc){const j=jv(jccBase(eye)+(jccPos===2?90:0));J0-=j.J0;J45-=j.J45}
+ if(withJ?l.jcc:false){const j=jv(jccBase(eye)+(jccPos===2?90:0));J0-=j.J0;J45-=j.J45}
  return {M,J0,J45};
 }
 const accAvail=()=>Math.max(0,Math.min(2.5,(15-0.25*P.age)*0.35));
-function blur(r,useAcc){let M=r.M;if(useAcc&&M>0)M=Math.max(0,M-accAvail());return Math.abs(M)+Math.hypot(r.J0,r.J45)}
+function blur(r,useAcc){let M=r.M;if(useAcc?M>0:false)M=Math.max(0,M-accAvail());return Math.abs(M)+Math.hypot(r.J0,r.J45)}
 const logmar=b=>Math.min(1.3,Math.max(-0.1,0.42*Math.pow(b,0.8)-0.08));
 const eyeVA=eye=>logmar(blur(resid(eye,0,true),true));
 const vis=eye=>!E[eye].occ;
@@ -38,7 +38,7 @@ const mkLet=()=>ROWS.map((l,i)=>Array.from({length:Math.min(6,2+i)},()=>LET[Math
 let chartLetters=mkLet();
 
 // ---------- disegno
-function el(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at){const v=String(at[k]);if(v.indexOf('var(')===0&&k!=='style')e.style.setProperty(k,v);else e.setAttribute(k,v)}if(par)par.appendChild(e);return e}
+function el(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at){const v=String(at[k]);if(v.indexOf('var(')===0?k!=='style':false)e.style.setProperty(k,v);else e.setAttribute(k,v)}if(par)par.appendChild(e);return e}
 const svg=$('svg');
 function txt(par,x,y,t,sz,col,w,anc,extra){const e=el('text',Object.assign({x,y,fill:col||'#333','font-size':sz||12,'font-weight':w||700,'text-anchor':anc||'middle','font-family':'Plus Jakarta Sans,Arial,sans-serif'},extra||{}),par);e.textContent=t;return e}
 function knurl(par,cx,cy,r,n,fill){el('circle',{cx,cy,r,fill:fill||'url(#kn)',stroke:'#8e969d','stroke-width':1.5},par);for(let i=0;i<n;i++){const a=i*2*Math.PI/n;el('line',{x1:cx+Math.cos(a)*(r-7),y1:cy+Math.sin(a)*(r-7),x2:cx+Math.cos(a)*r,y2:cy+Math.sin(a)*r,stroke:'#9aa2a8','stroke-width':1.6},par)}}
@@ -153,7 +153,7 @@ function build(){
   // anello dell'asse
   el('circle',{cx,cy:CY,r:100,fill:'#fff',stroke:'#b8bfc4','stroke-width':1.5},u);
   for(let d=0;d<360;d+=5){const a=rad(d),c=Math.cos(a),s=Math.sin(a),big=d%15===0,r1=big?88:92;el('line',{x1:cx+c*r1,y1:CY-s*r1,x2:cx+c*98,y2:CY-s*98,stroke:'#4a535a','stroke-width':big?1.4:.7},u)}
-  for(let d=15;d<=360;d+=15){const a=rad(d),v=d>180?d-180:d;if(v%30!==0&&v!==15&&v!==165)continue;txt(u,cx+Math.cos(a)*76,CY-Math.sin(a)*76+3.5,String(v),9,'#333',700)}
+  for(let d=15;d<=360;d+=15){const a=rad(d),v=d>180?d-180:d;if(v%30!==0?(v!==15?v!==165:false):false)continue;txt(u,cx+Math.cos(a)*76,CY-Math.sin(a)*76+3.5,String(v),9,'#333',700)}
   el('circle',{id:'f-sel-'+k,cx,cy:CY,r:104,fill:'none',stroke:'#1a9ad6','stroke-width':5,class:'fade',opacity:0},u);
   el('circle',{cx,cy:CY,r:64,fill:'url(#cr2)',stroke:'#6d767c'},u);
   const ap=el('g',{'clip-path':`url(#ap${k})`},u);el('use',{href:'#f-face'},ap);el('circle',{cx,cy:CY,r:56,fill:'url(#gl2)'},ap);
@@ -200,7 +200,7 @@ function updPh(){
   setRot('cw-'+k,l.c*60);setT('cv-'+k,cyl?fmt(l.c):'0.00');
   setRot('ax-'+k,-(l.a%180));$('ax-'+k).setAttribute('opacity',cyl?1:0);setT('av-'+k,nx(l.a)+'°');setRot('ak-'+k,-l.a*2);
   $('oc-'+k).setAttribute('opacity',l.occ?1:0);setT('acv-'+k,l.occ?'OC':'O');
-  $('jo-'+k).setAttribute('opacity',l.jcc&&!l.occ?1:0);setRot('jr-'+k,-(jccBase(k)%360)-(jccPos===2?90:0));setT('jt-'+k,l.jcc?'pos. '+jccPos:'');
+  $('jo-'+k).setAttribute('opacity',(l.jcc?!l.occ:false)?1:0);setRot('jr-'+k,-(jccBase(k)%360)-(jccPos===2?90:0));setT('jt-'+k,l.jcc?'pos. '+jccPos:'');
   $('sel-'+k).setAttribute('opacity',act===k?1:0);$('lb-'+k).setAttribute('fill',act===k?'#1a9ad6':'#16191c');
  });
 }
@@ -212,7 +212,7 @@ function renderView(){
  if(!ve.length){v.innerHTML='<div style="color:#5b6670;font-weight:700;font-size:13px">Buio: entrambi gli occhi occlusi</div>';return}
  const bOf=k=>blur(resid(k,0,true),true),b=Math.min(...ve.map(bOf));
  const sizes=[30,22,16,12.5,10,8,6.6],idx=[0,2,4,6,8,9,10];
- if(tab==='av'||tab==='jcc'){v.innerHTML='<div class="cv-scr">'+idx.map((r,i)=>'<div class="ln" style="font-size:'+sizes[i]+'px;filter:blur('+bpx(b)+'px)">'+chartLetters[r].slice(0,Math.min(chartLetters[r].length,i<2?5:11))+'</div>').join('')+(tab==='jcc'&&E[act].jcc?'<div style="position:absolute;right:8px;top:6px;font:800 11px sans-serif;color:#1a9ad6">POS. '+jccPos+'</div>':'')+'</div>'}
+ if(tab==='av'||tab==='jcc'){v.innerHTML='<div class="cv-scr">'+idx.map((r,i)=>'<div class="ln" style="font-size:'+sizes[i]+'px;filter:blur('+bpx(b)+'px)">'+chartLetters[r].slice(0,Math.min(chartLetters[r].length,i<2?5:11))+'</div>').join('')+((tab==='jcc'?E[act].jcc:false)?'<div style="position:absolute;right:8px;top:6px;font:800 11px sans-serif;color:#1a9ad6">POS. '+jccPos+'</div>':'')+'</div>'}
  else if(tab==='duo'){const r=ve.length===1?resid(ve[0],0,false):{M:0,J0:0,J45:0},br=Math.abs(r.M+0.25)+Math.hypot(r.J0,r.J45),bg=Math.abs(r.M-0.25)+Math.hypot(r.J0,r.J45);
   const col=(c,bb)=>'<div style="background:'+c+'"><span style="filter:blur('+bpx(bb)+'px)">E C O</span><span style="filter:blur('+bpx(bb)+'px);font-size:15px">Z H N T</span></div>';
   v.innerHTML='<div class="cv-scr" style="padding:0"><div class="cv-duo">'+col('#d8382c',br)+col('#2f9e4a',bg)+'</div></div>'}
@@ -254,7 +254,7 @@ function renderQs(){
 }
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.q!=null){const x=Q[tab][+b.dataset.q];
-  if(x[2]&&E[act].jcc&&!busy){busy=true;say('me','Posizione 1…');jccPos=1;refresh();setTimeout(()=>{say('me','…o posizione 2?');jccPos=2;refresh();setTimeout(()=>{busy=false;ask('Quale delle due va meglio?',x[1])},700)},900)}
+  if(x[2]?(E[act].jcc?!busy:false):false){busy=true;say('me','Posizione 1…');jccPos=1;refresh();setTimeout(()=>{say('me','…o posizione 2?');jccPos=2;refresh();setTimeout(()=>{busy=false;ask('Quale delle due va meglio?',x[1])},700)},900)}
   else ask(x[0],x[1]);return}
  const a=b.dataset.a;
  if(a==='jcc'){const k=act;E[k].jcc=!E[k].jcc;if(E[k].jcc){E[k==='OD'?'OS':'OD'].jcc=false;jccPos=1}say('sys','Cilindro crociato '+(E[k].jcc?'inserito su ':'tolto da ')+k)}
@@ -313,7 +313,7 @@ $('chk').addEventListener('click',()=>{let h='',allOk=true;
  for(const [k,i] of [['OD',1],['OS',2]]){const s=num($('y'+i+'s').value);if(s===null){$('out').innerHTML='Scrivi almeno la sfera di OD e OS.';return}
   const y=toMinus(s,num($('y'+i+'c').value)||0,num($('y'+i+'a').value)??180),p=P[k];const se=(y.s+y.c/2)-(p.s+p.c/2),ec=Math.abs(y.c-p.c);
   let ea=0;const cyl=Math.abs(p.c)>=0.125;if(cyl){if(Math.abs(y.c)>=0.125){ea=Math.abs(y.a-p.a);ea=Math.min(ea,180-ea)}else ea=90}
-  const okS=Math.abs(se)<=0.25,okC=ec<=0.25,okA=cyl?ea<=(Math.abs(p.c)<1?15:10):true,ok=okS&&okC&&okA;if(!ok)allOk=false;
+  const okS=Math.abs(se)<=0.25,okC=ec<=0.25,okA=cyl?ea<=(Math.abs(p.c)<1?15:10):true,ok=okS?(okC?okA:false):false;if(!ok)allOk=false;
   const tip=[];if(!okS)tip.push(se<0?'troppo negativo (ipercorrezione negativa)':'troppo positivo');if(!okC)tip.push('cilindro '+(Math.abs(y.c)>Math.abs(p.c)?'troppo alto':'troppo basso'));if(!okA)tip.push('asse da rivedere');
   h+='<div><b>'+k+'</b> '+rxTxt(y)+' · <span class="'+(ok?'ok':'ko')+'">'+(ok?'corretto':'da rivedere: '+tip.join(', '))+'</span></div>'}
  $('out').innerHTML=h+(allOk?'<p class="ok" style="margin:8px 0 0">Refrazione corretta su entrambi gli occhi.</p>':'<p style="margin:8px 0 0">Correggi e verifica di nuovo, oppure mostra la soluzione.</p>')});
